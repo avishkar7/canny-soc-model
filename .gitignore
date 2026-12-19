@@ -1,0 +1,15 @@
+# Course data and outputs are not part of this repo
+*.pgm
+*.ppm
+*.png
+*.jpg
+*.bmp
+*.mov
+video/*.pgm
+# Build output
+*.o
+a.out
+canny
+cannyA*_step[0-9]
+ImageDiff
+.DS_Store

@@ -1,0 +1,1300 @@
+CannyCalibration:	file format elf64-x86-64
+Disassembly of section .text:
+0000000000401ed6 <CannyThreshold(int, void*)>:
+  401ed6:      	pushq	%rbp
+  401ed7:      	movq	%rsp, %rbp
+  401eda:      	pushq	%rbx
+  401edb:      	subq	$0x158, %rsp            # imm = 0x158
+  401ee2:      	movl	%edi, -0x144(%rbp)
+  401ee8:      	movq	%rsi, -0x150(%rbp)
+  401eef:      	movl	0x20240f(%rip), %eax    # 0x604304 <kernel>
+  401ef5:      	addl	%eax, %eax
+  401ef7:      	addl	$0x3, %eax
+  401efa:      	movl	%eax, 0x202400(%rip)    # 0x604300 <kernel_size>
+  401f00:      	leaq	-0x140(%rbp), %rax
+  401f07:      	movl	$0xffffffff, %edx       # imm = 0xFFFFFFFF
+  401f0c:      	movl	$0xffffffff, %esi       # imm = 0xFFFFFFFF
+  401f11:      	movq	%rax, %rdi
+  401f14:      	callq	0x4031b2 <cv::Point_<int>::Point_(int, int)>
+  401f19:      	movl	0x2023e1(%rip), %edx    # 0x604300 <kernel_size>
+  401f1f:      	movl	0x2023db(%rip), %ecx    # 0x604300 <kernel_size>
+  401f25:      	leaq	-0x138(%rbp), %rax
+  401f2c:      	movl	%ecx, %esi
+  401f2e:      	movq	%rax, %rdi
+  401f31:      	callq	0x40318e <cv::Size_<int>::Size_(int, int)>
+  401f36:      	leaq	-0x130(%rbp), %rax
+  401f3d:      	movl	$0x6041e0, %esi         # imm = 0x6041E0
+  401f42:      	movq	%rax, %rdi
+  401f45:      	callq	0x402b84 <cv::_OutputArray::_OutputArray(cv::Mat&)>
+  401f4a:      	leaq	-0x110(%rbp), %rax
+  401f51:      	movl	$0x604180, %esi         # imm = 0x604180
+  401f56:      	movq	%rax, %rdi
+  401f59:      	callq	0x402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>
+  401f5e:      	leaq	-0x140(%rbp), %rcx
+  401f65:      	leaq	-0x138(%rbp), %rdx
+  401f6c:      	leaq	-0x130(%rbp), %rsi
+  401f73:      	leaq	-0x110(%rbp), %rax
+  401f7a:      	movl	$0x4, %r8d
+  401f80:      	movq	%rax, %rdi
+  401f83:      	callq	0x401cc0 <_ZN2cv4blurERKNS_11_InputArrayERKNS_12_OutputArrayENS_5Size_IiEENS_6Point_IiEEi@plt>
+  401f88:      	leaq	-0x110(%rbp), %rax
+  401f8f:      	movq	%rax, %rdi
+  401f92:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  401f97:      	leaq	-0x130(%rbp), %rax
+  401f9e:      	movq	%rax, %rdi
+  401fa1:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  401fa6:      	leaq	-0xf0(%rbp), %rax
+  401fad:      	movl	$0x6041e0, %esi         # imm = 0x6041E0
+  401fb2:      	movq	%rax, %rdi
+  401fb5:      	callq	0x402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>
+  401fba:      	movq	0x202127(%rip), %rdx    # 0x6040e8 <window_blr>
+  401fc1:      	leaq	-0xd0(%rbp), %rax
+  401fc8:      	movq	%rdx, %rsi
+  401fcb:      	movq	%rax, %rdi
+  401fce:      	callq	0x402a50 <cv::String::String(char const*)>
+  401fd3:      	leaq	-0xf0(%rbp), %rdx
+  401fda:      	leaq	-0xd0(%rbp), %rax
+  401fe1:      	movq	%rdx, %rsi
+  401fe4:      	movq	%rax, %rdi
+  401fe7:      	callq	0x401dc0 <_ZN2cv6imshowERKNS_6StringERKNS_11_InputArrayE@plt>
+  401fec:      	leaq	-0xd0(%rbp), %rax
+  401ff3:      	movq	%rax, %rdi
+  401ff6:      	callq	0x402ac6 <cv::String::~String()>
+  401ffb:      	leaq	-0xf0(%rbp), %rax
+  402002:      	movq	%rax, %rdi
+  402005:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  40200a:      	movl	0x2022f0(%rip), %ebx    # 0x604300 <kernel_size>
+  402010:      	movl	0x2020c6(%rip), %eax    # 0x6040dc <maxThreshold>
+  402016:      	cvtsi2sd	%eax, %xmm2
+  40201a:      	movsd	%xmm2, -0x158(%rbp)
+  402022:      	movl	0x2020b0(%rip), %eax    # 0x6040d8 <minThreshold>
+  402028:      	cvtsi2sd	%eax, %xmm3
+  40202c:      	movsd	%xmm3, -0x160(%rbp)
+  402034:      	leaq	-0xc0(%rbp), %rax
+  40203b:      	movl	$0x6042a0, %esi         # imm = 0x6042A0
+  402040:      	movq	%rax, %rdi
+  402043:      	callq	0x402b84 <cv::_OutputArray::_OutputArray(cv::Mat&)>
+  402048:      	leaq	-0xa0(%rbp), %rax
+  40204f:      	movl	$0x6041e0, %esi         # imm = 0x6041E0
+  402054:      	movq	%rax, %rdi
+  402057:      	callq	0x402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>
+  40205c:      	leaq	-0xc0(%rbp), %rsi
+  402063:      	leaq	-0xa0(%rbp), %rax
+  40206a:      	movl	$0x0, %ecx
+  40206f:      	movl	%ebx, %edx
+  402071:      	movsd	-0x158(%rbp), %xmm1
+  402079:      	movsd	-0x160(%rbp), %xmm0
+  402081:      	movq	%rax, %rdi
+  402084:      	callq	0x401db0 <_ZN2cv5CannyERKNS_11_InputArrayERKNS_12_OutputArrayEddib@plt>
+  402089:      	leaq	-0xa0(%rbp), %rax
+  402090:      	movq	%rax, %rdi
+  402093:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  402098:      	leaq	-0xc0(%rbp), %rax
+  40209f:      	movq	%rax, %rdi
+  4020a2:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  4020a7:      	callq	0x401d00 <_ZN2cv7noArrayEv@plt>
+  4020ac:      	movq	%rax, %rbx
+  4020af:      	leaq	-0x80(%rbp), %rax
+  4020b3:      	movl	$0x604240, %esi         # imm = 0x604240
+  4020b8:      	movq	%rax, %rdi
+  4020bb:      	callq	0x402b84 <cv::_OutputArray::_OutputArray(cv::Mat&)>
+  4020c0:      	leaq	-0x60(%rbp), %rax
+  4020c4:      	movl	$0x6042a0, %esi         # imm = 0x6042A0
+  4020c9:      	movq	%rax, %rdi
+  4020cc:      	callq	0x402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>
+  4020d1:      	leaq	-0x80(%rbp), %rcx
+  4020d5:      	leaq	-0x60(%rbp), %rax
+  4020d9:      	movq	%rbx, %rdx
+  4020dc:      	movq	%rcx, %rsi
+  4020df:      	movq	%rax, %rdi
+  4020e2:      	callq	0x401d90 <_ZN2cv11bitwise_notERKNS_11_InputArrayERKNS_12_OutputArrayES2_@plt>
+  4020e7:      	leaq	-0x60(%rbp), %rax
+  4020eb:      	movq	%rax, %rdi
+  4020ee:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  4020f3:      	leaq	-0x80(%rbp), %rax
+  4020f7:      	movq	%rax, %rdi
+  4020fa:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  4020ff:      	leaq	-0x40(%rbp), %rax
+  402103:      	movl	$0x604240, %esi         # imm = 0x604240
+  402108:      	movq	%rax, %rdi
+  40210b:      	callq	0x402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>
+  402110:      	movq	0x201fd9(%rip), %rdx    # 0x6040f0 <window_out>
+  402117:      	leaq	-0x20(%rbp), %rax
+  40211b:      	movq	%rdx, %rsi
+  40211e:      	movq	%rax, %rdi
+  402121:      	callq	0x402a50 <cv::String::String(char const*)>
+  402126:      	leaq	-0x40(%rbp), %rdx
+  40212a:      	leaq	-0x20(%rbp), %rax
+  40212e:      	movq	%rdx, %rsi
+  402131:      	movq	%rax, %rdi
+  402134:      	callq	0x401dc0 <_ZN2cv6imshowERKNS_6StringERKNS_11_InputArrayE@plt>
+  402139:      	leaq	-0x20(%rbp), %rax
+  40213d:      	movq	%rax, %rdi
+  402140:      	callq	0x402ac6 <cv::String::~String()>
+  402145:      	leaq	-0x40(%rbp), %rax
+  402149:      	movq	%rax, %rdi
+  40214c:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  402151:      	jmp	0x402230 <CannyThreshold(int, void*)+0x35a>
+  402156:      	movq	%rax, %rbx
+  402159:      	leaq	-0x110(%rbp), %rax
+  402160:      	movq	%rax, %rdi
+  402163:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  402168:      	leaq	-0x130(%rbp), %rax
+  40216f:      	movq	%rax, %rdi
+  402172:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  402177:      	movq	%rbx, %rax
+  40217a:      	movq	%rax, %rdi
+  40217d:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402182:      	movq	%rax, %rbx
+  402185:      	leaq	-0xd0(%rbp), %rax
+  40218c:      	movq	%rax, %rdi
+  40218f:      	callq	0x402ac6 <cv::String::~String()>
+  402194:      	jmp	0x402199 <CannyThreshold(int, void*)+0x2c3>
+  402196:      	movq	%rax, %rbx
+  402199:      	leaq	-0xf0(%rbp), %rax
+  4021a0:      	movq	%rax, %rdi
+  4021a3:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  4021a8:      	movq	%rbx, %rax
+  4021ab:      	movq	%rax, %rdi
+  4021ae:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4021b3:      	movq	%rax, %rbx
+  4021b6:      	leaq	-0xa0(%rbp), %rax
+  4021bd:      	movq	%rax, %rdi
+  4021c0:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  4021c5:      	leaq	-0xc0(%rbp), %rax
+  4021cc:      	movq	%rax, %rdi
+  4021cf:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  4021d4:      	movq	%rbx, %rax
+  4021d7:      	movq	%rax, %rdi
+  4021da:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4021df:      	movq	%rax, %rbx
+  4021e2:      	leaq	-0x60(%rbp), %rax
+  4021e6:      	movq	%rax, %rdi
+  4021e9:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  4021ee:      	leaq	-0x80(%rbp), %rax
+  4021f2:      	movq	%rax, %rdi
+  4021f5:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  4021fa:      	movq	%rbx, %rax
+  4021fd:      	movq	%rax, %rdi
+  402200:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402205:      	movq	%rax, %rbx
+  402208:      	leaq	-0x20(%rbp), %rax
+  40220c:      	movq	%rax, %rdi
+  40220f:      	callq	0x402ac6 <cv::String::~String()>
+  402214:      	jmp	0x402219 <CannyThreshold(int, void*)+0x343>
+  402216:      	movq	%rax, %rbx
+  402219:      	leaq	-0x40(%rbp), %rax
+  40221d:      	movq	%rax, %rdi
+  402220:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  402225:      	movq	%rbx, %rax
+  402228:      	movq	%rax, %rdi
+  40222b:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402230:      	addq	$0x158, %rsp            # imm = 0x158
+  402237:      	popq	%rbx
+  402238:      	popq	%rbp
+  402239:      	retq
+000000000040223a <main>:
+  40223a:      	pushq	%rbp
+  40223b:      	movq	%rsp, %rbp
+  40223e:      	pushq	%rbx
+  40223f:      	subq	$0x1e8, %rsp            # imm = 0x1E8
+  402246:      	movl	%edi, -0x1e4(%rbp)
+  40224c:      	movq	%rsi, -0x1f0(%rbp)
+  402253:      	movq	-0x1f0(%rbp), %rax
+  40225a:      	addq	$0x8, %rax
+  40225e:      	movq	(%rax), %rdx
+  402261:      	leaq	-0x180(%rbp), %rax
+  402268:      	movq	%rdx, %rsi
+  40226b:      	movq	%rax, %rdi
+  40226e:      	callq	0x402a50 <cv::String::String(char const*)>
+  402273:      	leaq	-0x1e0(%rbp), %rax
+  40227a:      	leaq	-0x180(%rbp), %rcx
+  402281:      	movl	$0x1, %edx
+  402286:      	movq	%rcx, %rsi
+  402289:      	movq	%rax, %rdi
+  40228c:      	callq	0x401d30 <_ZN2cv6imreadERKNS_6StringEi@plt>
+  402291:      	leaq	-0x1e0(%rbp), %rax
+  402298:      	movq	%rax, %rsi
+  40229b:      	movl	$0x604120, %edi         # imm = 0x604120
+  4022a0:      	callq	0x402e70 <cv::Mat::operator=(cv::Mat&&)>
+  4022a5:      	leaq	-0x1e0(%rbp), %rax
+  4022ac:      	movq	%rax, %rdi
+  4022af:      	callq	0x402c86 <cv::Mat::~Mat()>
+  4022b4:      	leaq	-0x180(%rbp), %rax
+  4022bb:      	movq	%rax, %rdi
+  4022be:      	callq	0x402ac6 <cv::String::~String()>
+  4022c3:      	movq	0x201e66(%rip), %rax    # 0x604130 <src+0x10>
+  4022ca:      	testq	%rax, %rax
+  4022cd:      	jne	0x4022d9 <main+0x9f>
+  4022cf:      	movl	$0xffffffff, %eax       # imm = 0xFFFFFFFF
+  4022d4:      	jmp	0x402954 <main+0x71a>
+  4022d9:      	movl	0x201e4d(%rip), %eax    # 0x60412c <src+0xc>
+  4022df:      	movl	%eax, -0x14(%rbp)
+  4022e2:      	movl	0x201e40(%rip), %eax    # 0x604128 <src+0x8>
+  4022e8:      	movl	%eax, -0x18(%rbp)
+  4022eb:      	cmpl	$0x400, -0x14(%rbp)     # imm = 0x400
+  4022f2:      	jg	0x4022fd <main+0xc3>
+  4022f4:      	cmpl	$0x400, -0x18(%rbp)     # imm = 0x400
+  4022fb:      	jle	0x40231d <main+0xe3>
+  4022fd:      	movl	-0x14(%rbp), %eax
+  402300:      	movl	%eax, %edx
+  402302:      	shrl	$0x1f, %edx
+  402305:      	addl	%edx, %eax
+  402307:      	sarl	%eax
+  402309:      	movl	%eax, -0x14(%rbp)
+  40230c:      	movl	-0x18(%rbp), %eax
+  40230f:      	movl	%eax, %edx
+  402311:      	shrl	$0x1f, %edx
+  402314:      	addl	%edx, %eax
+  402316:      	sarl	%eax
+  402318:      	movl	%eax, -0x18(%rbp)
+  40231b:      	jmp	0x4022eb <main+0xb1>
+  40231d:      	movq	0x201dbc(%rip), %rdx    # 0x6040e0 <window_in>
+  402324:      	leaq	-0x170(%rbp), %rax
+  40232b:      	movq	%rdx, %rsi
+  40232e:      	movq	%rax, %rdi
+  402331:      	callq	0x402a50 <cv::String::String(char const*)>
+  402336:      	leaq	-0x170(%rbp), %rax
+  40233d:      	movl	$0x0, %esi
+  402342:      	movq	%rax, %rdi
+  402345:      	callq	0x401da0 <_ZN2cv11namedWindowERKNS_6StringEi@plt>
+  40234a:      	leaq	-0x170(%rbp), %rax
+  402351:      	movq	%rax, %rdi
+  402354:      	callq	0x402ac6 <cv::String::~String()>
+  402359:      	movq	0x201d80(%rip), %rdx    # 0x6040e0 <window_in>
+  402360:      	leaq	-0x160(%rbp), %rax
+  402367:      	movq	%rdx, %rsi
+  40236a:      	movq	%rax, %rdi
+  40236d:      	callq	0x402a50 <cv::String::String(char const*)>
+  402372:      	movl	-0x18(%rbp), %edx
+  402375:      	movl	-0x14(%rbp), %ecx
+  402378:      	leaq	-0x160(%rbp), %rax
+  40237f:      	movl	%ecx, %esi
+  402381:      	movq	%rax, %rdi
+  402384:      	callq	0x401cf0 <_ZN2cv12resizeWindowERKNS_6StringEii@plt>
+  402389:      	leaq	-0x160(%rbp), %rax
+  402390:      	movq	%rax, %rdi
+  402393:      	callq	0x402ac6 <cv::String::~String()>
+  402398:      	leaq	-0x150(%rbp), %rax
+  40239f:      	movl	$0x604120, %esi         # imm = 0x604120
+  4023a4:      	movq	%rax, %rdi
+  4023a7:      	callq	0x402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>
+  4023ac:      	movq	0x201d2d(%rip), %rdx    # 0x6040e0 <window_in>
+  4023b3:      	leaq	-0x130(%rbp), %rax
+  4023ba:      	movq	%rdx, %rsi
+  4023bd:      	movq	%rax, %rdi
+  4023c0:      	callq	0x402a50 <cv::String::String(char const*)>
+  4023c5:      	leaq	-0x150(%rbp), %rdx
+  4023cc:      	leaq	-0x130(%rbp), %rax
+  4023d3:      	movq	%rdx, %rsi
+  4023d6:      	movq	%rax, %rdi
+  4023d9:      	callq	0x401dc0 <_ZN2cv6imshowERKNS_6StringERKNS_11_InputArrayE@plt>
+  4023de:      	leaq	-0x130(%rbp), %rax
+  4023e5:      	movq	%rax, %rdi
+  4023e8:      	callq	0x402ac6 <cv::String::~String()>
+  4023ed:      	leaq	-0x150(%rbp), %rax
+  4023f4:      	movq	%rax, %rdi
+  4023f7:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  4023fc:      	leaq	-0x120(%rbp), %rax
+  402403:      	movl	$0x604180, %esi         # imm = 0x604180
+  402408:      	movq	%rax, %rdi
+  40240b:      	callq	0x402b84 <cv::_OutputArray::_OutputArray(cv::Mat&)>
+  402410:      	leaq	-0x100(%rbp), %rax
+  402417:      	movl	$0x604120, %esi         # imm = 0x604120
+  40241c:      	movq	%rax, %rdi
+  40241f:      	callq	0x402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>
+  402424:      	leaq	-0x120(%rbp), %rsi
+  40242b:      	leaq	-0x100(%rbp), %rax
+  402432:      	movl	$0x0, %ecx
+  402437:      	movl	$0x6, %edx
+  40243c:      	movq	%rax, %rdi
+  40243f:      	callq	0x401d10 <_ZN2cv8cvtColorERKNS_11_InputArrayERKNS_12_OutputArrayEii@plt>
+  402444:      	leaq	-0x100(%rbp), %rax
+  40244b:      	movq	%rax, %rdi
+  40244e:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  402453:      	leaq	-0x120(%rbp), %rax
+  40245a:      	movq	%rax, %rdi
+  40245d:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  402462:      	movl	$0x604120, %edi         # imm = 0x604120
+  402467:      	callq	0x402e5a <cv::Mat::type() const>
+  40246c:      	movl	%eax, %ebx
+  40246e:      	leaq	-0xe8(%rbp), %rax
+  402475:      	movl	$0x604160, %esi         # imm = 0x604160
+  40247a:      	movq	%rax, %rdi
+  40247d:      	callq	0x4030d4 <cv::MatSize::operator()() const>
+  402482:      	leaq	-0xe8(%rbp), %rax
+  402489:      	movl	%ebx, %edx
+  40248b:      	movq	%rax, %rsi
+  40248e:      	movl	$0x604240, %edi         # imm = 0x604240
+  402493:      	callq	0x402d5e <cv::Mat::create(cv::Size_<int>, int)>
+  402498:      	movq	0x201c49(%rip), %rdx    # 0x6040e8 <window_blr>
+  40249f:      	leaq	-0xe0(%rbp), %rax
+  4024a6:      	movq	%rdx, %rsi
+  4024a9:      	movq	%rax, %rdi
+  4024ac:      	callq	0x402a50 <cv::String::String(char const*)>
+  4024b1:      	leaq	-0xe0(%rbp), %rax
+  4024b8:      	movl	$0x0, %esi
+  4024bd:      	movq	%rax, %rdi
+  4024c0:      	callq	0x401da0 <_ZN2cv11namedWindowERKNS_6StringEi@plt>
+  4024c5:      	leaq	-0xe0(%rbp), %rax
+  4024cc:      	movq	%rax, %rdi
+  4024cf:      	callq	0x402ac6 <cv::String::~String()>
+  4024d4:      	movq	0x201c0d(%rip), %rdx    # 0x6040e8 <window_blr>
+  4024db:      	leaq	-0xd0(%rbp), %rax
+  4024e2:      	movq	%rdx, %rsi
+  4024e5:      	movq	%rax, %rdi
+  4024e8:      	callq	0x402a50 <cv::String::String(char const*)>
+  4024ed:      	movl	-0x18(%rbp), %edx
+  4024f0:      	movl	-0x14(%rbp), %ecx
+  4024f3:      	leaq	-0xd0(%rbp), %rax
+  4024fa:      	movl	%ecx, %esi
+  4024fc:      	movq	%rax, %rdi
+  4024ff:      	callq	0x401cf0 <_ZN2cv12resizeWindowERKNS_6StringEii@plt>
+  402504:      	leaq	-0xd0(%rbp), %rax
+  40250b:      	movq	%rax, %rdi
+  40250e:      	callq	0x402ac6 <cv::String::~String()>
+  402513:      	movq	0x201bd6(%rip), %rdx    # 0x6040f0 <window_out>
+  40251a:      	leaq	-0xc0(%rbp), %rax
+  402521:      	movq	%rdx, %rsi
+  402524:      	movq	%rax, %rdi
+  402527:      	callq	0x402a50 <cv::String::String(char const*)>
+  40252c:      	leaq	-0xc0(%rbp), %rax
+  402533:      	movl	$0x0, %esi
+  402538:      	movq	%rax, %rdi
+  40253b:      	callq	0x401da0 <_ZN2cv11namedWindowERKNS_6StringEi@plt>
+  402540:      	leaq	-0xc0(%rbp), %rax
+  402547:      	movq	%rax, %rdi
+  40254a:      	callq	0x402ac6 <cv::String::~String()>
+  40254f:      	movq	0x201b9a(%rip), %rdx    # 0x6040f0 <window_out>
+  402556:      	leaq	-0xb0(%rbp), %rax
+  40255d:      	movq	%rdx, %rsi
+  402560:      	movq	%rax, %rdi
+  402563:      	callq	0x402a50 <cv::String::String(char const*)>
+  402568:      	movl	-0x18(%rbp), %edx
+  40256b:      	movl	-0x14(%rbp), %ecx
+  40256e:      	leaq	-0xb0(%rbp), %rax
+  402575:      	movl	%ecx, %esi
+  402577:      	movq	%rax, %rdi
+  40257a:      	callq	0x401cf0 <_ZN2cv12resizeWindowERKNS_6StringEii@plt>
+  40257f:      	leaq	-0xb0(%rbp), %rax
+  402586:      	movq	%rax, %rdi
+  402589:      	callq	0x402ac6 <cv::String::~String()>
+  40258e:      	movq	0x201b63(%rip), %rdx    # 0x6040f8 <window_ctl>
+  402595:      	leaq	-0xa0(%rbp), %rax
+  40259c:      	movq	%rdx, %rsi
+  40259f:      	movq	%rax, %rdi
+  4025a2:      	callq	0x402a50 <cv::String::String(char const*)>
+  4025a7:      	leaq	-0xa0(%rbp), %rax
+  4025ae:      	movl	$0x0, %esi
+  4025b3:      	movq	%rax, %rdi
+  4025b6:      	callq	0x401da0 <_ZN2cv11namedWindowERKNS_6StringEi@plt>
+  4025bb:      	leaq	-0xa0(%rbp), %rax
+  4025c2:      	movq	%rax, %rdi
+  4025c5:      	callq	0x402ac6 <cv::String::~String()>
+  4025ca:      	movq	0x201b27(%rip), %rdx    # 0x6040f8 <window_ctl>
+  4025d1:      	leaq	-0x90(%rbp), %rax
+  4025d8:      	movq	%rdx, %rsi
+  4025db:      	movq	%rax, %rdi
+  4025de:      	callq	0x402a50 <cv::String::String(char const*)>
+  4025e3:      	leaq	-0x90(%rbp), %rax
+  4025ea:      	movl	$0x1, %edx
+  4025ef:      	movl	$0x1f4, %esi            # imm = 0x1F4
+  4025f4:      	movq	%rax, %rdi
+  4025f7:      	callq	0x401cf0 <_ZN2cv12resizeWindowERKNS_6StringEii@plt>
+  4025fc:      	leaq	-0x90(%rbp), %rax
+  402603:      	movq	%rax, %rdi
+  402606:      	callq	0x402ac6 <cv::String::~String()>
+  40260b:      	movq	0x201ae6(%rip), %rdx    # 0x6040f8 <window_ctl>
+  402612:      	leaq	-0x80(%rbp), %rax
+  402616:      	movq	%rdx, %rsi
+  402619:      	movq	%rax, %rdi
+  40261c:      	callq	0x402a50 <cv::String::String(char const*)>
+  402621:      	leaq	-0x70(%rbp), %rax
+  402625:      	movl	$0x4032c1, %esi         # imm = 0x4032C1
+  40262a:      	movq	%rax, %rdi
+  40262d:      	callq	0x402a50 <cv::String::String(char const*)>
+  402632:      	leaq	-0x80(%rbp), %rsi
+  402636:      	leaq	-0x70(%rbp), %rax
+  40263a:      	movl	$0x0, %r9d
+  402640:      	movl	$0x401ed6, %r8d         # imm = 0x401ED6
+  402646:      	movl	$0x64, %ecx
+  40264b:      	movl	$0x6040d8, %edx         # imm = 0x6040D8
+  402650:      	movq	%rax, %rdi
+  402653:      	callq	0x401cb0 <_ZN2cv14createTrackbarERKNS_6StringES2_PiiPFviPvES4_@plt>
+  402658:      	leaq	-0x70(%rbp), %rax
+  40265c:      	movq	%rax, %rdi
+  40265f:      	callq	0x402ac6 <cv::String::~String()>
+  402664:      	leaq	-0x80(%rbp), %rax
+  402668:      	movq	%rax, %rdi
+  40266b:      	callq	0x402ac6 <cv::String::~String()>
+  402670:      	movq	0x201a81(%rip), %rdx    # 0x6040f8 <window_ctl>
+  402677:      	leaq	-0x60(%rbp), %rax
+  40267b:      	movq	%rdx, %rsi
+  40267e:      	movq	%rax, %rdi
+  402681:      	callq	0x402a50 <cv::String::String(char const*)>
+  402686:      	leaq	-0x50(%rbp), %rax
+  40268a:      	movl	$0x4032d0, %esi         # imm = 0x4032D0
+  40268f:      	movq	%rax, %rdi
+  402692:      	callq	0x402a50 <cv::String::String(char const*)>
+  402697:      	leaq	-0x60(%rbp), %rsi
+  40269b:      	leaq	-0x50(%rbp), %rax
+  40269f:      	movl	$0x0, %r9d
+  4026a5:      	movl	$0x401ed6, %r8d         # imm = 0x401ED6
+  4026ab:      	movl	$0x12c, %ecx            # imm = 0x12C
+  4026b0:      	movl	$0x6040dc, %edx         # imm = 0x6040DC
+  4026b5:      	movq	%rax, %rdi
+  4026b8:      	callq	0x401cb0 <_ZN2cv14createTrackbarERKNS_6StringES2_PiiPFviPvES4_@plt>
+  4026bd:      	leaq	-0x50(%rbp), %rax
+  4026c1:      	movq	%rax, %rdi
+  4026c4:      	callq	0x402ac6 <cv::String::~String()>
+  4026c9:      	leaq	-0x60(%rbp), %rax
+  4026cd:      	movq	%rax, %rdi
+  4026d0:      	callq	0x402ac6 <cv::String::~String()>
+  4026d5:      	movq	0x201a1c(%rip), %rdx    # 0x6040f8 <window_ctl>
+  4026dc:      	leaq	-0x40(%rbp), %rax
+  4026e0:      	movq	%rdx, %rsi
+  4026e3:      	movq	%rax, %rdi
+  4026e6:      	callq	0x402a50 <cv::String::String(char const*)>
+  4026eb:      	leaq	-0x30(%rbp), %rax
+  4026ef:      	movl	$0x4032df, %esi         # imm = 0x4032DF
+  4026f4:      	movq	%rax, %rdi
+  4026f7:      	callq	0x402a50 <cv::String::String(char const*)>
+  4026fc:      	leaq	-0x40(%rbp), %rsi
+  402700:      	leaq	-0x30(%rbp), %rax
+  402704:      	movl	$0x0, %r9d
+  40270a:      	movl	$0x401ed6, %r8d         # imm = 0x401ED6
+  402710:      	movl	$0x2, %ecx
+  402715:      	movl	$0x604304, %edx         # imm = 0x604304
+  40271a:      	movq	%rax, %rdi
+  40271d:      	callq	0x401cb0 <_ZN2cv14createTrackbarERKNS_6StringES2_PiiPFviPvES4_@plt>
+  402722:      	leaq	-0x30(%rbp), %rax
+  402726:      	movq	%rax, %rdi
+  402729:      	callq	0x402ac6 <cv::String::~String()>
+  40272e:      	leaq	-0x40(%rbp), %rax
+  402732:      	movq	%rax, %rdi
+  402735:      	callq	0x402ac6 <cv::String::~String()>
+  40273a:      	movl	$0x0, %esi
+  40273f:      	movl	$0x0, %edi
+  402744:      	callq	0x401ed6 <CannyThreshold(int, void*)>
+  402749:      	movl	$0x0, %edi
+  40274e:      	callq	0x401d80 <_ZN2cv7waitKeyEi@plt>
+  402753:      	movl	$0x0, %eax
+  402758:      	jmp	0x402954 <main+0x71a>
+  40275d:      	movq	%rax, %rbx
+  402760:      	leaq	-0x1e0(%rbp), %rax
+  402767:      	movq	%rax, %rdi
+  40276a:      	callq	0x402c86 <cv::Mat::~Mat()>
+  40276f:      	jmp	0x402774 <main+0x53a>
+  402771:      	movq	%rax, %rbx
+  402774:      	leaq	-0x180(%rbp), %rax
+  40277b:      	movq	%rax, %rdi
+  40277e:      	callq	0x402ac6 <cv::String::~String()>
+  402783:      	movq	%rbx, %rax
+  402786:      	movq	%rax, %rdi
+  402789:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  40278e:      	movq	%rax, %rbx
+  402791:      	leaq	-0x170(%rbp), %rax
+  402798:      	movq	%rax, %rdi
+  40279b:      	callq	0x402ac6 <cv::String::~String()>
+  4027a0:      	movq	%rbx, %rax
+  4027a3:      	movq	%rax, %rdi
+  4027a6:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4027ab:      	movq	%rax, %rbx
+  4027ae:      	leaq	-0x160(%rbp), %rax
+  4027b5:      	movq	%rax, %rdi
+  4027b8:      	callq	0x402ac6 <cv::String::~String()>
+  4027bd:      	movq	%rbx, %rax
+  4027c0:      	movq	%rax, %rdi
+  4027c3:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4027c8:      	movq	%rax, %rbx
+  4027cb:      	leaq	-0x130(%rbp), %rax
+  4027d2:      	movq	%rax, %rdi
+  4027d5:      	callq	0x402ac6 <cv::String::~String()>
+  4027da:      	jmp	0x4027df <main+0x5a5>
+  4027dc:      	movq	%rax, %rbx
+  4027df:      	leaq	-0x150(%rbp), %rax
+  4027e6:      	movq	%rax, %rdi
+  4027e9:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  4027ee:      	movq	%rbx, %rax
+  4027f1:      	movq	%rax, %rdi
+  4027f4:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4027f9:      	movq	%rax, %rbx
+  4027fc:      	leaq	-0x100(%rbp), %rax
+  402803:      	movq	%rax, %rdi
+  402806:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  40280b:      	leaq	-0x120(%rbp), %rax
+  402812:      	movq	%rax, %rdi
+  402815:      	callq	0x402bb8 <cv::_OutputArray::~_OutputArray()>
+  40281a:      	movq	%rbx, %rax
+  40281d:      	movq	%rax, %rdi
+  402820:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402825:      	movq	%rax, %rbx
+  402828:      	leaq	-0xe0(%rbp), %rax
+  40282f:      	movq	%rax, %rdi
+  402832:      	callq	0x402ac6 <cv::String::~String()>
+  402837:      	movq	%rbx, %rax
+  40283a:      	movq	%rax, %rdi
+  40283d:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402842:      	movq	%rax, %rbx
+  402845:      	leaq	-0xd0(%rbp), %rax
+  40284c:      	movq	%rax, %rdi
+  40284f:      	callq	0x402ac6 <cv::String::~String()>
+  402854:      	movq	%rbx, %rax
+  402857:      	movq	%rax, %rdi
+  40285a:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  40285f:      	movq	%rax, %rbx
+  402862:      	leaq	-0xc0(%rbp), %rax
+  402869:      	movq	%rax, %rdi
+  40286c:      	callq	0x402ac6 <cv::String::~String()>
+  402871:      	movq	%rbx, %rax
+  402874:      	movq	%rax, %rdi
+  402877:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  40287c:      	movq	%rax, %rbx
+  40287f:      	leaq	-0xb0(%rbp), %rax
+  402886:      	movq	%rax, %rdi
+  402889:      	callq	0x402ac6 <cv::String::~String()>
+  40288e:      	movq	%rbx, %rax
+  402891:      	movq	%rax, %rdi
+  402894:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402899:      	movq	%rax, %rbx
+  40289c:      	leaq	-0xa0(%rbp), %rax
+  4028a3:      	movq	%rax, %rdi
+  4028a6:      	callq	0x402ac6 <cv::String::~String()>
+  4028ab:      	movq	%rbx, %rax
+  4028ae:      	movq	%rax, %rdi
+  4028b1:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4028b6:      	movq	%rax, %rbx
+  4028b9:      	leaq	-0x90(%rbp), %rax
+  4028c0:      	movq	%rax, %rdi
+  4028c3:      	callq	0x402ac6 <cv::String::~String()>
+  4028c8:      	movq	%rbx, %rax
+  4028cb:      	movq	%rax, %rdi
+  4028ce:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4028d3:      	movq	%rax, %rbx
+  4028d6:      	leaq	-0x70(%rbp), %rax
+  4028da:      	movq	%rax, %rdi
+  4028dd:      	callq	0x402ac6 <cv::String::~String()>
+  4028e2:      	jmp	0x4028e7 <main+0x6ad>
+  4028e4:      	movq	%rax, %rbx
+  4028e7:      	leaq	-0x80(%rbp), %rax
+  4028eb:      	movq	%rax, %rdi
+  4028ee:      	callq	0x402ac6 <cv::String::~String()>
+  4028f3:      	movq	%rbx, %rax
+  4028f6:      	movq	%rax, %rdi
+  4028f9:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  4028fe:      	movq	%rax, %rbx
+  402901:      	leaq	-0x50(%rbp), %rax
+  402905:      	movq	%rax, %rdi
+  402908:      	callq	0x402ac6 <cv::String::~String()>
+  40290d:      	jmp	0x402912 <main+0x6d8>
+  40290f:      	movq	%rax, %rbx
+  402912:      	leaq	-0x60(%rbp), %rax
+  402916:      	movq	%rax, %rdi
+  402919:      	callq	0x402ac6 <cv::String::~String()>
+  40291e:      	movq	%rbx, %rax
+  402921:      	movq	%rax, %rdi
+  402924:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402929:      	movq	%rax, %rbx
+  40292c:      	leaq	-0x30(%rbp), %rax
+  402930:      	movq	%rax, %rdi
+  402933:      	callq	0x402ac6 <cv::String::~String()>
+  402938:      	jmp	0x40293d <main+0x703>
+  40293a:      	movq	%rax, %rbx
+  40293d:      	leaq	-0x40(%rbp), %rax
+  402941:      	movq	%rax, %rdi
+  402944:      	callq	0x402ac6 <cv::String::~String()>
+  402949:      	movq	%rbx, %rax
+  40294c:      	movq	%rax, %rdi
+  40294f:      	callq	0x401ca0 <_Unwind_Resume@plt>
+  402954:      	addq	$0x1e8, %rsp            # imm = 0x1E8
+  40295b:      	popq	%rbx
+  40295c:      	popq	%rbp
+  40295d:      	retq
+000000000040295e <__static_initialization_and_destruction_0(int, int)>:
+  40295e:      	pushq	%rbp
+  40295f:      	movq	%rsp, %rbp
+  402962:      	subq	$0x10, %rsp
+  402966:      	movl	%edi, -0x4(%rbp)
+  402969:      	movl	%esi, -0x8(%rbp)
+  40296c:      	cmpl	$0x1, -0x4(%rbp)
+  402970:      	jne	0x402a37 <__static_initialization_and_destruction_0(int, int)+0xd9>
+  402976:      	cmpl	$0xffff, -0x8(%rbp)     # imm = 0xFFFF
+  40297d:      	jne	0x402a37 <__static_initialization_and_destruction_0(int, int)+0xd9>
+  402983:      	movl	$0x604308, %edi         # imm = 0x604308
+  402988:      	callq	0x401dd0 <_ZNSt8ios_base4InitC1Ev@plt>
+  40298d:      	movl	$0x403270, %edx         # imm = 0x403270
+  402992:      	movl	$0x604308, %esi         # imm = 0x604308
+  402997:      	movl	$0x401d70, %edi         # imm = 0x401D70
+  40299c:      	callq	0x401cd0 <__cxa_atexit@plt>
+  4029a1:      	movl	$0x604120, %edi         # imm = 0x604120
+  4029a6:      	callq	0x402bd4 <cv::Mat::Mat()>
+  4029ab:      	movl	$0x403270, %edx         # imm = 0x403270
+  4029b0:      	movl	$0x604120, %esi         # imm = 0x604120
+  4029b5:      	movl	$0x402c86, %edi         # imm = 0x402C86
+  4029ba:      	callq	0x401cd0 <__cxa_atexit@plt>
+  4029bf:      	movl	$0x604180, %edi         # imm = 0x604180
+  4029c4:      	callq	0x402bd4 <cv::Mat::Mat()>
+  4029c9:      	movl	$0x403270, %edx         # imm = 0x403270
+  4029ce:      	movl	$0x604180, %esi         # imm = 0x604180
+  4029d3:      	movl	$0x402c86, %edi         # imm = 0x402C86
+  4029d8:      	callq	0x401cd0 <__cxa_atexit@plt>
+  4029dd:      	movl	$0x6041e0, %edi         # imm = 0x6041E0
+  4029e2:      	callq	0x402bd4 <cv::Mat::Mat()>
+  4029e7:      	movl	$0x403270, %edx         # imm = 0x403270
+  4029ec:      	movl	$0x6041e0, %esi         # imm = 0x6041E0
+  4029f1:      	movl	$0x402c86, %edi         # imm = 0x402C86
+  4029f6:      	callq	0x401cd0 <__cxa_atexit@plt>
+  4029fb:      	movl	$0x604240, %edi         # imm = 0x604240
+  402a00:      	callq	0x402bd4 <cv::Mat::Mat()>
+  402a05:      	movl	$0x403270, %edx         # imm = 0x403270
+  402a0a:      	movl	$0x604240, %esi         # imm = 0x604240
+  402a0f:      	movl	$0x402c86, %edi         # imm = 0x402C86
+  402a14:      	callq	0x401cd0 <__cxa_atexit@plt>
+  402a19:      	movl	$0x6042a0, %edi         # imm = 0x6042A0
+  402a1e:      	callq	0x402bd4 <cv::Mat::Mat()>
+  402a23:      	movl	$0x403270, %edx         # imm = 0x403270
+  402a28:      	movl	$0x6042a0, %esi         # imm = 0x6042A0
+  402a2d:      	movl	$0x402c86, %edi         # imm = 0x402C86
+  402a32:      	callq	0x401cd0 <__cxa_atexit@plt>
+  402a37:      	nop
+  402a38:      	leave
+  402a39:      	retq
+0000000000402a3a <_GLOBAL__sub_I_src>:
+  402a3a:      	pushq	%rbp
+  402a3b:      	movq	%rsp, %rbp
+  402a3e:      	movl	$0xffff, %esi           # imm = 0xFFFF
+  402a43:      	movl	$0x1, %edi
+  402a48:      	callq	0x40295e <__static_initialization_and_destruction_0(int, int)>
+  402a4d:      	popq	%rbp
+  402a4e:      	retq
+  402a4f:      	nop
+0000000000402a50 <cv::String::String(char const*)>:
+  402a50:      	pushq	%rbp
+  402a51:      	movq	%rsp, %rbp
+  402a54:      	subq	$0x20, %rsp
+  402a58:      	movq	%rdi, -0x18(%rbp)
+  402a5c:      	movq	%rsi, -0x20(%rbp)
+  402a60:      	movq	-0x18(%rbp), %rax
+  402a64:      	movq	$0x0, (%rax)
+  402a6b:      	movq	-0x18(%rbp), %rax
+  402a6f:      	movq	$0x0, 0x8(%rax)
+  402a77:      	cmpq	$0x0, -0x20(%rbp)
+  402a7c:      	je	0x402ac0 <cv::String::String(char const*)+0x70>
+  402a7e:      	movq	-0x20(%rbp), %rax
+  402a82:      	movq	%rax, %rdi
+  402a85:      	callq	0x401c90 <strlen@plt>
+  402a8a:      	movq	%rax, -0x8(%rbp)
+  402a8e:      	cmpq	$0x0, -0x8(%rbp)
+  402a93:      	je	0x402ac3 <cv::String::String(char const*)+0x73>
+  402a95:      	movq	-0x8(%rbp), %rdx
+  402a99:      	movq	-0x18(%rbp), %rax
+  402a9d:      	movq	%rdx, %rsi
+  402aa0:      	movq	%rax, %rdi
+  402aa3:      	callq	0x401c80 <_ZN2cv6String8allocateEm@plt>
+  402aa8:      	movq	%rax, %rcx
+  402aab:      	movq	-0x8(%rbp), %rdx
+  402aaf:      	movq	-0x20(%rbp), %rax
+  402ab3:      	movq	%rax, %rsi
+  402ab6:      	movq	%rcx, %rdi
+  402ab9:      	callq	0x401d20 <memcpy@plt>
+  402abe:      	jmp	0x402ac4 <cv::String::String(char const*)+0x74>
+  402ac0:      	nop
+  402ac1:      	jmp	0x402ac4 <cv::String::String(char const*)+0x74>
+  402ac3:      	nop
+  402ac4:      	leave
+  402ac5:      	retq
+0000000000402ac6 <cv::String::~String()>:
+  402ac6:      	pushq	%rbp
+  402ac7:      	movq	%rsp, %rbp
+  402aca:      	subq	$0x10, %rsp
+  402ace:      	movq	%rdi, -0x8(%rbp)
+  402ad2:      	movq	-0x8(%rbp), %rax
+  402ad6:      	movq	%rax, %rdi
+  402ad9:      	callq	0x401d40 <_ZN2cv6String10deallocateEv@plt>
+  402ade:      	nop
+  402adf:      	leave
+  402ae0:      	retq
+  402ae1:      	nop
+0000000000402ae2 <cv::_InputArray::init(int, void const*)>:
+  402ae2:      	pushq	%rbp
+  402ae3:      	movq	%rsp, %rbp
+  402ae6:      	movq	%rdi, -0x8(%rbp)
+  402aea:      	movl	%esi, -0xc(%rbp)
+  402aed:      	movq	%rdx, -0x18(%rbp)
+  402af1:      	movq	-0x8(%rbp), %rax
+  402af5:      	movl	-0xc(%rbp), %edx
+  402af8:      	movl	%edx, (%rax)
+  402afa:      	movq	-0x8(%rbp), %rax
+  402afe:      	movq	-0x18(%rbp), %rdx
+  402b02:      	movq	%rdx, 0x8(%rax)
+  402b06:      	nop
+  402b07:      	popq	%rbp
+  402b08:      	retq
+  402b09:      	nop
+0000000000402b0a <cv::_InputArray::_InputArray()>:
+  402b0a:      	pushq	%rbp
+  402b0b:      	movq	%rsp, %rbp
+  402b0e:      	subq	$0x10, %rsp
+  402b12:      	movq	%rdi, -0x8(%rbp)
+  402b16:      	movq	-0x8(%rbp), %rax
+  402b1a:      	addq	$0x10, %rax
+  402b1e:      	movq	%rax, %rdi
+  402b21:      	callq	0x40316e <cv::Size_<int>::Size_()>
+  402b26:      	movq	-0x8(%rbp), %rax
+  402b2a:      	movl	$0x0, %edx
+  402b2f:      	movl	$0x0, %esi
+  402b34:      	movq	%rax, %rdi
+  402b37:      	callq	0x402ae2 <cv::_InputArray::init(int, void const*)>
+  402b3c:      	nop
+  402b3d:      	leave
+  402b3e:      	retq
+  402b3f:      	nop
+0000000000402b40 <cv::_InputArray::_InputArray(cv::Mat const&)>:
+  402b40:      	pushq	%rbp
+  402b41:      	movq	%rsp, %rbp
+  402b44:      	subq	$0x10, %rsp
+  402b48:      	movq	%rdi, -0x8(%rbp)
+  402b4c:      	movq	%rsi, -0x10(%rbp)
+  402b50:      	movq	-0x8(%rbp), %rax
+  402b54:      	addq	$0x10, %rax
+  402b58:      	movq	%rax, %rdi
+  402b5b:      	callq	0x40316e <cv::Size_<int>::Size_()>
+  402b60:      	movq	-0x10(%rbp), %rdx
+  402b64:      	movq	-0x8(%rbp), %rax
+  402b68:      	movl	$0x1010000, %esi        # imm = 0x1010000
+  402b6d:      	movq	%rax, %rdi
+  402b70:      	callq	0x402ae2 <cv::_InputArray::init(int, void const*)>
+  402b75:      	nop
+  402b76:      	leave
+  402b77:      	retq
+0000000000402b78 <cv::_InputArray::~_InputArray()>:
+  402b78:      	pushq	%rbp
+  402b79:      	movq	%rsp, %rbp
+  402b7c:      	movq	%rdi, -0x8(%rbp)
+  402b80:      	nop
+  402b81:      	popq	%rbp
+  402b82:      	retq
+  402b83:      	nop
+0000000000402b84 <cv::_OutputArray::_OutputArray(cv::Mat&)>:
+  402b84:      	pushq	%rbp
+  402b85:      	movq	%rsp, %rbp
+  402b88:      	subq	$0x10, %rsp
+  402b8c:      	movq	%rdi, -0x8(%rbp)
+  402b90:      	movq	%rsi, -0x10(%rbp)
+  402b94:      	movq	-0x8(%rbp), %rax
+  402b98:      	movq	%rax, %rdi
+  402b9b:      	callq	0x402b0a <cv::_InputArray::_InputArray()>
+  402ba0:      	movq	-0x8(%rbp), %rax
+  402ba4:      	movq	-0x10(%rbp), %rdx
+  402ba8:      	movl	$0x2010000, %esi        # imm = 0x2010000
+  402bad:      	movq	%rax, %rdi
+  402bb0:      	callq	0x402ae2 <cv::_InputArray::init(int, void const*)>
+  402bb5:      	nop
+  402bb6:      	leave
+  402bb7:      	retq
+0000000000402bb8 <cv::_OutputArray::~_OutputArray()>:
+  402bb8:      	pushq	%rbp
+  402bb9:      	movq	%rsp, %rbp
+  402bbc:      	subq	$0x10, %rsp
+  402bc0:      	movq	%rdi, -0x8(%rbp)
+  402bc4:      	movq	-0x8(%rbp), %rax
+  402bc8:      	movq	%rax, %rdi
+  402bcb:      	callq	0x402b78 <cv::_InputArray::~_InputArray()>
+  402bd0:      	nop
+  402bd1:      	leave
+  402bd2:      	retq
+  402bd3:      	nop
+0000000000402bd4 <cv::Mat::Mat()>:
+  402bd4:      	pushq	%rbp
+  402bd5:      	movq	%rsp, %rbp
+  402bd8:      	subq	$0x10, %rsp
+  402bdc:      	movq	%rdi, -0x8(%rbp)
+  402be0:      	movq	-0x8(%rbp), %rax
+  402be4:      	movl	$0x42ff0000, (%rax)     # imm = 0x42FF0000
+  402bea:      	movq	-0x8(%rbp), %rax
+  402bee:      	movl	$0x0, 0x4(%rax)
+  402bf5:      	movq	-0x8(%rbp), %rax
+  402bf9:      	movl	$0x0, 0x8(%rax)
+  402c00:      	movq	-0x8(%rbp), %rax
+  402c04:      	movl	$0x0, 0xc(%rax)
+  402c0b:      	movq	-0x8(%rbp), %rax
+  402c0f:      	movq	$0x0, 0x10(%rax)
+  402c17:      	movq	-0x8(%rbp), %rax
+  402c1b:      	movq	$0x0, 0x18(%rax)
+  402c23:      	movq	-0x8(%rbp), %rax
+  402c27:      	movq	$0x0, 0x20(%rax)
+  402c2f:      	movq	-0x8(%rbp), %rax
+  402c33:      	movq	$0x0, 0x28(%rax)
+  402c3b:      	movq	-0x8(%rbp), %rax
+  402c3f:      	movq	$0x0, 0x30(%rax)
+  402c47:      	movq	-0x8(%rbp), %rax
+  402c4b:      	movq	$0x0, 0x38(%rax)
+  402c53:      	movq	-0x8(%rbp), %rax
+  402c57:      	addq	$0x40, %rax
+  402c5b:      	movq	-0x8(%rbp), %rdx
+  402c5f:      	addq	$0x8, %rdx
+  402c63:      	movq	%rdx, %rsi
+  402c66:      	movq	%rax, %rdi
+  402c69:      	callq	0x4030ba <cv::MatSize::MatSize(int*)>
+  402c6e:      	movq	-0x8(%rbp), %rax
+  402c72:      	addq	$0x48, %rax
+  402c76:      	movl	$0x0, %esi
+  402c7b:      	movq	%rax, %rdi
+  402c7e:      	callq	0x40310e <cv::MatStep::MatStep(unsigned long)>
+  402c83:      	nop
+  402c84:      	leave
+  402c85:      	retq
+0000000000402c86 <cv::Mat::~Mat()>:
+  402c86:      	pushq	%rbp
+  402c87:      	movq	%rsp, %rbp
+  402c8a:      	subq	$0x10, %rsp
+  402c8e:      	movq	%rdi, -0x8(%rbp)
+  402c92:      	movq	-0x8(%rbp), %rax
+  402c96:      	movq	%rax, %rdi
+  402c99:      	callq	0x402d90 <cv::Mat::release()>
+  402c9e:      	movq	-0x8(%rbp), %rax
+  402ca2:      	movq	0x48(%rax), %rax
+  402ca6:      	movq	-0x8(%rbp), %rdx
+  402caa:      	addq	$0x50, %rdx
+  402cae:      	cmpq	%rdx, %rax
+  402cb1:      	je	0x402cc3 <cv::Mat::~Mat()+0x3d>
+  402cb3:      	movq	-0x8(%rbp), %rax
+  402cb7:      	movq	0x48(%rax), %rax
+  402cbb:      	movq	%rax, %rdi
+  402cbe:      	callq	0x401ce0 <_ZN2cv8fastFreeEPv@plt>
+  402cc3:      	nop
+  402cc4:      	leave
+  402cc5:      	retq
+0000000000402cc6 <cv::Mat::create(int, int, int)>:
+  402cc6:      	pushq	%rbp
+  402cc7:      	movq	%rsp, %rbp
+  402cca:      	subq	$0x30, %rsp
+  402cce:      	movq	%rdi, -0x18(%rbp)
+  402cd2:      	movl	%esi, -0x1c(%rbp)
+  402cd5:      	movl	%edx, -0x20(%rbp)
+  402cd8:      	movl	%ecx, -0x24(%rbp)
+  402cdb:      	andl	$0xfff, -0x24(%rbp)     # imm = 0xFFF
+  402ce2:      	movq	-0x18(%rbp), %rax
+  402ce6:      	movl	0x4(%rax), %eax
+  402ce9:      	cmpl	$0x2, %eax
+  402cec:      	jg	0x402d2b <cv::Mat::create(int, int, int)+0x65>
+  402cee:      	movq	-0x18(%rbp), %rax
+  402cf2:      	movl	0x8(%rax), %eax
+  402cf5:      	cmpl	%eax, -0x1c(%rbp)
+  402cf8:      	jne	0x402d2b <cv::Mat::create(int, int, int)+0x65>
+  402cfa:      	movq	-0x18(%rbp), %rax
+  402cfe:      	movl	0xc(%rax), %eax
+  402d01:      	cmpl	%eax, -0x20(%rbp)
+  402d04:      	jne	0x402d2b <cv::Mat::create(int, int, int)+0x65>
+  402d06:      	movq	-0x18(%rbp), %rax
+  402d0a:      	movq	%rax, %rdi
+  402d0d:      	callq	0x402e5a <cv::Mat::type() const>
+  402d12:      	cmpl	%eax, -0x24(%rbp)
+  402d15:      	jne	0x402d2b <cv::Mat::create(int, int, int)+0x65>
+  402d17:      	movq	-0x18(%rbp), %rax
+  402d1b:      	movq	0x10(%rax), %rax
+  402d1f:      	testq	%rax, %rax
+  402d22:      	je	0x402d2b <cv::Mat::create(int, int, int)+0x65>
+  402d24:      	movl	$0x1, %eax
+  402d29:      	jmp	0x402d30 <cv::Mat::create(int, int, int)+0x6a>
+  402d2b:      	movl	$0x0, %eax
+  402d30:      	testb	%al, %al
+  402d32:      	jne	0x402d5a <cv::Mat::create(int, int, int)+0x94>
+  402d34:      	movl	-0x1c(%rbp), %eax
+  402d37:      	movl	%eax, -0x8(%rbp)
+  402d3a:      	movl	-0x20(%rbp), %eax
+  402d3d:      	movl	%eax, -0x4(%rbp)
+  402d40:      	movl	-0x24(%rbp), %ecx
+  402d43:      	leaq	-0x8(%rbp), %rdx
+  402d47:      	movq	-0x18(%rbp), %rax
+  402d4b:      	movl	$0x2, %esi
+  402d50:      	movq	%rax, %rdi
+  402d53:      	callq	0x401de0 <_ZN2cv3Mat6createEiPKii@plt>
+  402d58:      	jmp	0x402d5b <cv::Mat::create(int, int, int)+0x95>
+  402d5a:      	nop
+  402d5b:      	leave
+  402d5c:      	retq
+  402d5d:      	nop
+0000000000402d5e <cv::Mat::create(cv::Size_<int>, int)>:
+  402d5e:      	pushq	%rbp
+  402d5f:      	movq	%rsp, %rbp
+  402d62:      	subq	$0x20, %rsp
+  402d66:      	movq	%rdi, -0x8(%rbp)
+  402d6a:      	movq	%rsi, -0x10(%rbp)
+  402d6e:      	movl	%edx, -0x14(%rbp)
+  402d71:      	movq	-0x10(%rbp), %rax
+  402d75:      	movl	(%rax), %edx
+  402d77:      	movq	-0x10(%rbp), %rax
+  402d7b:      	movl	0x4(%rax), %esi
+  402d7e:      	movl	-0x14(%rbp), %ecx
+  402d81:      	movq	-0x8(%rbp), %rax
+  402d85:      	movq	%rax, %rdi
+  402d88:      	callq	0x402cc6 <cv::Mat::create(int, int, int)>
+  402d8d:      	nop
+  402d8e:      	leave
+  402d8f:      	retq
+0000000000402d90 <cv::Mat::release()>:
+  402d90:      	pushq	%rbp
+  402d91:      	movq	%rsp, %rbp
+  402d94:      	subq	$0x20, %rsp
+  402d98:      	movq	%rdi, -0x18(%rbp)
+  402d9c:      	movq	-0x18(%rbp), %rax
+  402da0:      	movq	0x38(%rax), %rax
+  402da4:      	testq	%rax, %rax
+  402da7:      	je	0x402dca <cv::Mat::release()+0x3a>
+  402da9:      	movq	-0x18(%rbp), %rax
+  402dad:      	movq	0x38(%rax), %rax
+  402db1:      	addq	$0x14, %rax
+  402db5:      	movl	$0xffffffff, %edx       # imm = 0xFFFFFFFF
+  402dba:      	lock
+  402dbb:      	xaddl	%edx, (%rax)
+  402dbe:      	cmpl	$0x1, %edx
+  402dc1:      	jne	0x402dca <cv::Mat::release()+0x3a>
+  402dc3:      	movl	$0x1, %eax
+  402dc8:      	jmp	0x402dcf <cv::Mat::release()+0x3f>
+  402dca:      	movl	$0x0, %eax
+  402dcf:      	testb	%al, %al
+  402dd1:      	je	0x402ddf <cv::Mat::release()+0x4f>
+  402dd3:      	movq	-0x18(%rbp), %rax
+  402dd7:      	movq	%rax, %rdi
+  402dda:      	callq	0x401d50 <_ZN2cv3Mat10deallocateEv@plt>
+  402ddf:      	movq	-0x18(%rbp), %rax
+  402de3:      	movq	$0x0, 0x38(%rax)
+  402deb:      	movq	-0x18(%rbp), %rax
+  402def:      	movq	$0x0, 0x10(%rax)
+  402df7:      	movq	-0x18(%rbp), %rax
+  402dfb:      	movq	$0x0, 0x28(%rax)
+  402e03:      	movq	-0x18(%rbp), %rax
+  402e07:      	movq	0x28(%rax), %rdx
+  402e0b:      	movq	-0x18(%rbp), %rax
+  402e0f:      	movq	%rdx, 0x20(%rax)
+  402e13:      	movq	-0x18(%rbp), %rax
+  402e17:      	movq	0x20(%rax), %rdx
+  402e1b:      	movq	-0x18(%rbp), %rax
+  402e1f:      	movq	%rdx, 0x18(%rax)
+  402e23:      	movl	$0x0, -0x4(%rbp)
+  402e2a:      	movq	-0x18(%rbp), %rax
+  402e2e:      	movl	0x4(%rax), %eax
+  402e31:      	cmpl	%eax, -0x4(%rbp)
+  402e34:      	jge	0x402e57 <cv::Mat::release()+0xc7>
+  402e36:      	movq	-0x18(%rbp), %rax
+  402e3a:      	movq	0x40(%rax), %rax
+  402e3e:      	movl	-0x4(%rbp), %edx
+  402e41:      	movslq	%edx, %rdx
+  402e44:      	shlq	$0x2, %rdx
+  402e48:      	addq	%rdx, %rax
+  402e4b:      	movl	$0x0, (%rax)
+  402e51:      	addl	$0x1, -0x4(%rbp)
+  402e55:      	jmp	0x402e2a <cv::Mat::release()+0x9a>
+  402e57:      	nop
+  402e58:      	leave
+  402e59:      	retq
+0000000000402e5a <cv::Mat::type() const>:
+  402e5a:      	pushq	%rbp
+  402e5b:      	movq	%rsp, %rbp
+  402e5e:      	movq	%rdi, -0x8(%rbp)
+  402e62:      	movq	-0x8(%rbp), %rax
+  402e66:      	movl	(%rax), %eax
+  402e68:      	andl	$0xfff, %eax            # imm = 0xFFF
+  402e6d:      	popq	%rbp
+  402e6e:      	retq
+  402e6f:      	nop
+0000000000402e70 <cv::Mat::operator=(cv::Mat&&)>:
+  402e70:      	pushq	%rbp
+  402e71:      	movq	%rsp, %rbp
+  402e74:      	pushq	%rbx
+  402e75:      	subq	$0x18, %rsp
+  402e79:      	movq	%rdi, -0x18(%rbp)
+  402e7d:      	movq	%rsi, -0x20(%rbp)
+  402e81:      	movq	-0x18(%rbp), %rax
+  402e85:      	cmpq	-0x20(%rbp), %rax
+  402e89:      	jne	0x402e94 <cv::Mat::operator=(cv::Mat&&)+0x24>
+  402e8b:      	movq	-0x18(%rbp), %rax
+  402e8f:      	jmp	0x4030b2 <cv::Mat::operator=(cv::Mat&&)+0x242>
+  402e94:      	movq	-0x18(%rbp), %rax
+  402e98:      	movq	%rax, %rdi
+  402e9b:      	callq	0x402d90 <cv::Mat::release()>
+  402ea0:      	movq	-0x20(%rbp), %rax
+  402ea4:      	movl	(%rax), %edx
+  402ea6:      	movq	-0x18(%rbp), %rax
+  402eaa:      	movl	%edx, (%rax)
+  402eac:      	movq	-0x20(%rbp), %rax
+  402eb0:      	movl	0x4(%rax), %edx
+  402eb3:      	movq	-0x18(%rbp), %rax
+  402eb7:      	movl	%edx, 0x4(%rax)
+  402eba:      	movq	-0x20(%rbp), %rax
+  402ebe:      	movl	0x8(%rax), %edx
+  402ec1:      	movq	-0x18(%rbp), %rax
+  402ec5:      	movl	%edx, 0x8(%rax)
+  402ec8:      	movq	-0x20(%rbp), %rax
+  402ecc:      	movl	0xc(%rax), %edx
+  402ecf:      	movq	-0x18(%rbp), %rax
+  402ed3:      	movl	%edx, 0xc(%rax)
+  402ed6:      	movq	-0x20(%rbp), %rax
+  402eda:      	movq	0x10(%rax), %rdx
+  402ede:      	movq	-0x18(%rbp), %rax
+  402ee2:      	movq	%rdx, 0x10(%rax)
+  402ee6:      	movq	-0x20(%rbp), %rax
+  402eea:      	movq	0x18(%rax), %rdx
+  402eee:      	movq	-0x18(%rbp), %rax
+  402ef2:      	movq	%rdx, 0x18(%rax)
+  402ef6:      	movq	-0x20(%rbp), %rax
+  402efa:      	movq	0x20(%rax), %rdx
+  402efe:      	movq	-0x18(%rbp), %rax
+  402f02:      	movq	%rdx, 0x20(%rax)
+  402f06:      	movq	-0x20(%rbp), %rax
+  402f0a:      	movq	0x28(%rax), %rdx
+  402f0e:      	movq	-0x18(%rbp), %rax
+  402f12:      	movq	%rdx, 0x28(%rax)
+  402f16:      	movq	-0x20(%rbp), %rax
+  402f1a:      	movq	0x30(%rax), %rdx
+  402f1e:      	movq	-0x18(%rbp), %rax
+  402f22:      	movq	%rdx, 0x30(%rax)
+  402f26:      	movq	-0x20(%rbp), %rax
+  402f2a:      	movq	0x38(%rax), %rdx
+  402f2e:      	movq	-0x18(%rbp), %rax
+  402f32:      	movq	%rdx, 0x38(%rax)
+  402f36:      	movq	-0x18(%rbp), %rax
+  402f3a:      	movq	0x48(%rax), %rax
+  402f3e:      	movq	-0x18(%rbp), %rdx
+  402f42:      	addq	$0x50, %rdx
+  402f46:      	cmpq	%rdx, %rax
+  402f49:      	je	0x402f7b <cv::Mat::operator=(cv::Mat&&)+0x10b>
+  402f4b:      	movq	-0x18(%rbp), %rax
+  402f4f:      	movq	0x48(%rax), %rax
+  402f53:      	movq	%rax, %rdi
+  402f56:      	callq	0x401ce0 <_ZN2cv8fastFreeEPv@plt>
+  402f5b:      	movq	-0x18(%rbp), %rax
+  402f5f:      	leaq	0x50(%rax), %rdx
+  402f63:      	movq	-0x18(%rbp), %rax
+  402f67:      	movq	%rdx, 0x48(%rax)
+  402f6b:      	movq	-0x18(%rbp), %rax
+  402f6f:      	leaq	0x8(%rax), %rdx
+  402f73:      	movq	-0x18(%rbp), %rax
+  402f77:      	movq	%rdx, 0x40(%rax)
+  402f7b:      	movq	-0x20(%rbp), %rax
+  402f7f:      	movl	0x4(%rax), %eax
+  402f82:      	cmpl	$0x2, %eax
+  402f85:      	jg	0x402ff5 <cv::Mat::operator=(cv::Mat&&)+0x185>
+  402f87:      	movq	-0x20(%rbp), %rax
+  402f8b:      	addq	$0x48, %rax
+  402f8f:      	movl	$0x0, %esi
+  402f94:      	movq	%rax, %rdi
+  402f97:      	callq	0x40314c <cv::MatStep::operator[](int)>
+  402f9c:      	movq	%rax, %rbx
+  402f9f:      	movq	-0x18(%rbp), %rax
+  402fa3:      	addq	$0x48, %rax
+  402fa7:      	movl	$0x0, %esi
+  402fac:      	movq	%rax, %rdi
+  402faf:      	callq	0x40314c <cv::MatStep::operator[](int)>
+  402fb4:      	movq	%rax, %rdx
+  402fb7:      	movq	(%rbx), %rax
+  402fba:      	movq	%rax, (%rdx)
+  402fbd:      	movq	-0x20(%rbp), %rax
+  402fc1:      	addq	$0x48, %rax
+  402fc5:      	movl	$0x1, %esi
+  402fca:      	movq	%rax, %rdi
+  402fcd:      	callq	0x40314c <cv::MatStep::operator[](int)>
+  402fd2:      	movq	%rax, %rbx
+  402fd5:      	movq	-0x18(%rbp), %rax
+  402fd9:      	addq	$0x48, %rax
+  402fdd:      	movl	$0x1, %esi
+  402fe2:      	movq	%rax, %rdi
+  402fe5:      	callq	0x40314c <cv::MatStep::operator[](int)>
+  402fea:      	movq	%rax, %rdx
+  402fed:      	movq	(%rbx), %rax
+  402ff0:      	movq	%rax, (%rdx)
+  402ff3:      	jmp	0x403035 <cv::Mat::operator=(cv::Mat&&)+0x1c5>
+  402ff5:      	movq	-0x20(%rbp), %rax
+  402ff9:      	movq	0x48(%rax), %rdx
+  402ffd:      	movq	-0x18(%rbp), %rax
+  403001:      	movq	%rdx, 0x48(%rax)
+  403005:      	movq	-0x20(%rbp), %rax
+  403009:      	movq	0x40(%rax), %rdx
+  40300d:      	movq	-0x18(%rbp), %rax
+  403011:      	movq	%rdx, 0x40(%rax)
+  403015:      	movq	-0x20(%rbp), %rax
+  403019:      	leaq	0x50(%rax), %rdx
+  40301d:      	movq	-0x20(%rbp), %rax
+  403021:      	movq	%rdx, 0x48(%rax)
+  403025:      	movq	-0x20(%rbp), %rax
+  403029:      	leaq	0x8(%rax), %rdx
+  40302d:      	movq	-0x20(%rbp), %rax
+  403031:      	movq	%rdx, 0x40(%rax)
+  403035:      	movq	-0x20(%rbp), %rax
+  403039:      	movl	$0x42ff0000, (%rax)     # imm = 0x42FF0000
+  40303f:      	movq	-0x20(%rbp), %rax
+  403043:      	movl	$0x0, 0xc(%rax)
+  40304a:      	movq	-0x20(%rbp), %rax
+  40304e:      	movl	0xc(%rax), %edx
+  403051:      	movq	-0x20(%rbp), %rax
+  403055:      	movl	%edx, 0x8(%rax)
+  403058:      	movq	-0x20(%rbp), %rax
+  40305c:      	movl	0x8(%rax), %edx
+  40305f:      	movq	-0x20(%rbp), %rax
+  403063:      	movl	%edx, 0x4(%rax)
+  403066:      	movq	-0x20(%rbp), %rax
+  40306a:      	movq	$0x0, 0x10(%rax)
+  403072:      	movq	-0x20(%rbp), %rax
+  403076:      	movq	$0x0, 0x18(%rax)
+  40307e:      	movq	-0x20(%rbp), %rax
+  403082:      	movq	$0x0, 0x20(%rax)
+  40308a:      	movq	-0x20(%rbp), %rax
+  40308e:      	movq	$0x0, 0x28(%rax)
+  403096:      	movq	-0x20(%rbp), %rax
+  40309a:      	movq	$0x0, 0x30(%rax)
+  4030a2:      	movq	-0x20(%rbp), %rax
+  4030a6:      	movq	$0x0, 0x38(%rax)
+  4030ae:      	movq	-0x18(%rbp), %rax
+  4030b2:      	addq	$0x18, %rsp
+  4030b6:      	popq	%rbx
+  4030b7:      	popq	%rbp
+  4030b8:      	retq
+  4030b9:      	nop
+00000000004030ba <cv::MatSize::MatSize(int*)>:
+  4030ba:      	pushq	%rbp
+  4030bb:      	movq	%rsp, %rbp
+  4030be:      	movq	%rdi, -0x8(%rbp)
+  4030c2:      	movq	%rsi, -0x10(%rbp)
+  4030c6:      	movq	-0x8(%rbp), %rax
+  4030ca:      	movq	-0x10(%rbp), %rdx
+  4030ce:      	movq	%rdx, (%rax)
+  4030d1:      	nop
+  4030d2:      	popq	%rbp
+  4030d3:      	retq
+00000000004030d4 <cv::MatSize::operator()() const>:
+  4030d4:      	pushq	%rbp
+  4030d5:      	movq	%rsp, %rbp
+  4030d8:      	subq	$0x10, %rsp
+  4030dc:      	movq	%rdi, -0x8(%rbp)
+  4030e0:      	movq	%rsi, -0x10(%rbp)
+  4030e4:      	movq	-0x10(%rbp), %rax
+  4030e8:      	movq	(%rax), %rax
+  4030eb:      	movl	(%rax), %edx
+  4030ed:      	movq	-0x10(%rbp), %rax
+  4030f1:      	movq	(%rax), %rax
+  4030f4:      	addq	$0x4, %rax
+  4030f8:      	movl	(%rax), %ecx
+  4030fa:      	movq	-0x8(%rbp), %rax
+  4030fe:      	movl	%ecx, %esi
+  403100:      	movq	%rax, %rdi
+  403103:      	callq	0x40318e <cv::Size_<int>::Size_(int, int)>
+  403108:      	movq	-0x8(%rbp), %rax
+  40310c:      	leave
+  40310d:      	retq
+000000000040310e <cv::MatStep::MatStep(unsigned long)>:
+  40310e:      	pushq	%rbp
+  40310f:      	movq	%rsp, %rbp
+  403112:      	movq	%rdi, -0x8(%rbp)
+  403116:      	movq	%rsi, -0x10(%rbp)
+  40311a:      	movq	-0x8(%rbp), %rax
+  40311e:      	leaq	0x8(%rax), %rdx
+  403122:      	movq	-0x8(%rbp), %rax
+  403126:      	movq	%rdx, (%rax)
+  403129:      	movq	-0x8(%rbp), %rax
+  40312d:      	movq	(%rax), %rax
+  403130:      	movq	-0x10(%rbp), %rdx
+  403134:      	movq	%rdx, (%rax)
+  403137:      	movq	-0x8(%rbp), %rax
+  40313b:      	movq	(%rax), %rax
+  40313e:      	addq	$0x8, %rax
+  403142:      	movq	$0x0, (%rax)
+  403149:      	nop
+  40314a:      	popq	%rbp
+  40314b:      	retq
+000000000040314c <cv::MatStep::operator[](int)>:
+  40314c:      	pushq	%rbp
+  40314d:      	movq	%rsp, %rbp
+  403150:      	movq	%rdi, -0x8(%rbp)
+  403154:      	movl	%esi, -0xc(%rbp)
+  403157:      	movq	-0x8(%rbp), %rax
+  40315b:      	movq	(%rax), %rax
+  40315e:      	movl	-0xc(%rbp), %edx
+  403161:      	movslq	%edx, %rdx
+  403164:      	shlq	$0x3, %rdx
+  403168:      	addq	%rdx, %rax
+  40316b:      	popq	%rbp
+  40316c:      	retq
+  40316d:      	nop
+000000000040316e <cv::Size_<int>::Size_()>:
+  40316e:      	pushq	%rbp
+  40316f:      	movq	%rsp, %rbp
+  403172:      	movq	%rdi, -0x8(%rbp)
+  403176:      	movq	-0x8(%rbp), %rax
+  40317a:      	movl	$0x0, (%rax)
+  403180:      	movq	-0x8(%rbp), %rax
+  403184:      	movl	$0x0, 0x4(%rax)
+  40318b:      	nop
+  40318c:      	popq	%rbp
+  40318d:      	retq
+000000000040318e <cv::Size_<int>::Size_(int, int)>:
+  40318e:      	pushq	%rbp
+  40318f:      	movq	%rsp, %rbp
+  403192:      	movq	%rdi, -0x8(%rbp)
+  403196:      	movl	%esi, -0xc(%rbp)
+  403199:      	movl	%edx, -0x10(%rbp)
+  40319c:      	movq	-0x8(%rbp), %rax
+  4031a0:      	movl	-0xc(%rbp), %edx
+  4031a3:      	movl	%edx, (%rax)
+  4031a5:      	movq	-0x8(%rbp), %rax
+  4031a9:      	movl	-0x10(%rbp), %edx
+  4031ac:      	movl	%edx, 0x4(%rax)
+  4031af:      	nop
+  4031b0:      	popq	%rbp
+  4031b1:      	retq
+00000000004031b2 <cv::Point_<int>::Point_(int, int)>:
+  4031b2:      	pushq	%rbp
+  4031b3:      	movq	%rsp, %rbp
+  4031b6:      	movq	%rdi, -0x8(%rbp)
+  4031ba:      	movl	%esi, -0xc(%rbp)
+  4031bd:      	movl	%edx, -0x10(%rbp)
+  4031c0:      	movq	-0x8(%rbp), %rax
+  4031c4:      	movl	-0xc(%rbp), %edx
+  4031c7:      	movl	%edx, (%rax)
+  4031c9:      	movq	-0x8(%rbp), %rax
+  4031cd:      	movl	-0x10(%rbp), %edx
+  4031d0:      	movl	%edx, 0x4(%rax)
+  4031d3:      	nop
+  4031d4:      	popq	%rbp
+  4031d5:      	retq
+  4031d6:      	nopw	%cs:(%rax,%rax)
+00000000004031e0 <__libc_csu_init>:
+  4031e0:      	endbr64
+  4031e4:      	pushq	%r15
+  4031e6:      	movq	%rdx, %r15
+  4031e9:      	pushq	%r14
+  4031eb:      	movq	%rsi, %r14
+  4031ee:      	pushq	%r13
+  4031f0:      	movl	%edi, %r13d
+  4031f3:      	pushq	%r12
+  4031f5:      	leaq	0x2008fc(%rip), %r12    # 0x603af8 <__init_array_start>
+  4031fc:      	pushq	%rbp
+  4031fd:      	leaq	0x200904(%rip), %rbp    # 0x603b08 <__do_global_dtors_aux_fini_array_entry>
+  403204:      	pushq	%rbx
+  403205:      	subq	%r12, %rbp
+  403208:      	subq	$0x8, %rsp
+  40320c:      	callq	0x401c48 <_init>
+  403211:      	sarq	$0x3, %rbp
+  403215:      	je	0x403236 <__libc_csu_init+0x56>
+  403217:      	xorl	%ebx, %ebx
+  403219:      	nopl	(%rax)
+  403220:      	movq	%r15, %rdx
+  403223:      	movq	%r14, %rsi
+  403226:      	movl	%r13d, %edi
+  403229:      	callq	*(%r12,%rbx,8)
+  40322d:      	addq	$0x1, %rbx
+  403231:      	cmpq	%rbx, %rbp
+  403234:      	jne	0x403220 <__libc_csu_init+0x40>
+  403236:      	addq	$0x8, %rsp
+  40323a:      	popq	%rbx
+  40323b:      	popq	%rbp
+  40323c:      	popq	%r12
+  40323e:      	popq	%r13
+  403240:      	popq	%r14
+  403242:      	popq	%r15
+  403244:      	retq
+0000000000403245 <.annobin___libc_csu_init.end>:
+  403245:      	nopw	%cs:(%rax,%rax)
+0000000000403250 <__libc_csu_fini>:
+  403250:      	endbr64
+  403254:      	retq

@@ -1,0 +1,171 @@
+canny.cpp:118:19: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  118 |    unsigned char *edge;      /* The output edge image */
+      |                   ^
+canny.cpp:108:15: note: previous declaration is here
+  108 | unsigned char edge[ROWS*COLS];
+      |               ^
+canny.cpp:178:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only. Due to security concerns inherent in the design of sprintf(3),
+      it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  178 |       sprintf(composedfname, "%s_s_%3.2f_l_%3.2f_h_%3.2f.fim", infilename,
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprint...
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+canny.cpp:187:4: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only. Due to security concerns inherent in the design of sprintf(3),
+      it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  187 |    sprintf(outfilename, "%s_s_%3.2f_l_%3.2f_h_%3.2f.pgm", infilename,
+      |    ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprint...
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+canny.cpp:204:27: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  204 | void canny(unsigned char *image, int rows, int cols, float sigma,
+      |                           ^
+canny.cpp:101:15: note: previous declaration is here
+  101 | unsigned char image[ROWS*COLS];     /* The input image */
+      |               ^
+canny.cpp:205:51: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  205 |          float tlow, float thigh, unsigned char **edge, char *fname)
+      |                                                   ^
+canny.cpp:108:15: note: previous declaration is here
+  108 | unsigned char edge[ROWS*COLS];
+      |               ^
+canny.cpp:208:19: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  208 |    unsigned char *nms;        /* Points that are local maximal magnitude. */
+      |                   ^
+canny.cpp:105:15: note: previous declaration is here
+  105 | unsigned char nms[ROWS*COLS];
+      |               ^
+canny.cpp:209:15: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  209 |    short int *smoothedim,     /* The image after gaussian smoothing.      */
+      |               ^
+canny.cpp:104:11: note: previous declaration is here
+  104 | short int smoothedim[ROWS*COLS];
+      |           ^
+canny.cpp:212:15: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  212 |              *magnitude;      /* The magnitude of the gadient image.      */
+      |               ^
+canny.cpp:107:11: note: previous declaration is here
+  107 | short int magnitude[ROWS*COLS];
+      |           ^
+canny.cpp:207:10: warning: unused variable 'fpdir' [-Wunused-variable]
+  207 |    FILE *fpdir=NULL;          /* File to write the gradient image to.     */
+      |          ^~~~~
+canny.cpp:213:11: warning: unused variable 'dir_radians' [-Wunused-variable]
+  213 |    float *dir_radians=NULL;   /* Gradient direction image.                */
+      |           ^~~~~~~~~~~
+canny.cpp:275:31: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  275 | void magnitude_x_y(short int *delta_x, short int *delta_y, int rows, int cols,
+      |                               ^
+canny.cpp:102:11: note: previous declaration is here
+  102 | short int delta_x[ROWS*COLS];
+      |           ^
+canny.cpp:275:51: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  275 | void magnitude_x_y(short int *delta_x, short int *delta_y, int rows, int cols,
+      |                                                   ^
+canny.cpp:103:11: note: previous declaration is here
+  103 | short int delta_y[ROWS*COLS];
+      |           ^
+canny.cpp:276:21: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  276 |         short int **magnitude)
+      |                     ^
+canny.cpp:107:11: note: previous declaration is here
+  107 | short int magnitude[ROWS*COLS];
+      |           ^
+canny.cpp:310:32: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  310 | void derivative_x_y(short int *smoothedim, int rows, int cols,
+      |                                ^
+canny.cpp:104:11: note: previous declaration is here
+  104 | short int smoothedim[ROWS*COLS];
+      |           ^
+canny.cpp:311:20: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  311 |         short int *delta_x, short int *delta_y)
+      |                    ^
+canny.cpp:102:11: note: previous declaration is here
+  102 | short int delta_x[ROWS*COLS];
+      |           ^
+canny.cpp:311:40: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  311 |         short int *delta_x, short int *delta_y)
+      |                                        ^
+canny.cpp:103:11: note: previous declaration is here
+  103 | short int delta_y[ROWS*COLS];
+      |           ^
+canny.cpp:333:17: error: subscripted value is not an array, pointer, or vector
+  333 |       (*delta_x)[pos] = smoothedim[pos+1] - smoothedim[pos];
+      |       ~~~~~~~~~~^~~~
+canny.cpp:336:20: error: subscripted value is not an array, pointer, or vector
+  336 |          (*delta_x)[pos] = smoothedim[pos+1] - smoothedim[pos-1];
+      |          ~~~~~~~~~~^~~~
+canny.cpp:338:17: error: subscripted value is not an array, pointer, or vector
+  338 |       (*delta_x)[pos] = smoothedim[pos] - smoothedim[pos-1];
+      |       ~~~~~~~~~~^~~~
+canny.cpp:348:17: error: subscripted value is not an array, pointer, or vector
+  348 |       (*delta_y)[pos] = smoothedim[pos+cols] - smoothedim[pos];
+      |       ~~~~~~~~~~^~~~
+canny.cpp:351:20: error: subscripted value is not an array, pointer, or vector
+  351 |          (*delta_y)[pos] = smoothedim[pos+cols] - smoothedim[pos-cols];
+      |          ~~~~~~~~~~^~~~
+canny.cpp:353:17: error: subscripted value is not an array, pointer, or vector
+  353 |       (*delta_y)[pos] = smoothedim[pos] - smoothedim[pos-cols];
+      |       ~~~~~~~~~~^~~~
+canny.cpp:363:37: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  363 | void gaussian_smooth(unsigned char *image, int rows, int cols, float sigma,
+      |                                     ^
+canny.cpp:101:15: note: previous declaration is here
+  101 | unsigned char image[ROWS*COLS];     /* The input image */
+      |               ^
+canny.cpp:364:21: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  364 |         short int **smoothedim)
+      |                     ^
+canny.cpp:104:11: note: previous declaration is here
+  104 | short int smoothedim[ROWS*COLS];
+      |           ^
+canny.cpp:369:11: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  369 |    float *tempim,        /* Buffer for separable filter gaussian smoothing. */
+      |           ^
+canny.cpp:106:7: note: previous declaration is here
+  106 | float tempim[ROWS*COLS];
+      |       ^
+canny.cpp:370:11: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  370 |          *kernel,        /* A one dimensional gaussian kernel. */
+      |           ^
+canny.cpp:109:7: note: previous declaration is here
+  109 | float kernel[21];
+      |       ^
+canny.cpp:440:48: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  440 | void make_gaussian_kernel(float sigma, float **kernel, int *windowsize)
+      |                                                ^
+canny.cpp:109:7: note: previous declaration is here
+  109 | float kernel[21];
+      |       ^
+canny.cpp:509:54: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  509 | void apply_hysteresis(short int *mag, unsigned char *nms, int rows, int cols,
+      |                                                      ^
+canny.cpp:105:15: note: previous declaration is here
+  105 | unsigned char nms[ROWS*COLS];
+      |               ^
+canny.cpp:510:42: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  510 |         float tlow, float thigh, unsigned char *edge)
+      |                                                 ^
+canny.cpp:108:15: note: previous declaration is here
+  108 | unsigned char edge[ROWS*COLS];
+      |               ^
+canny.cpp:826:53: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  826 | int read_pgm_image(char *infilename, unsigned char *image, unsigned int *rows,
+      |                                                     ^
+canny.cpp:101:15: note: previous declaration is here
+  101 | unsigned char image[ROWS*COLS];     /* The input image */
+      |               ^
+canny.cpp:886:55: warning: declaration shadows a variable in the global namespace [-Wshadow]
+  886 | int write_pgm_image(char *outfilename, unsigned char *image, unsigned int rows,
+      |                                                       ^
+canny.cpp:101:15: note: previous declaration is here
+  101 | unsigned char image[ROWS*COLS];     /* The input image */
+      |               ^
+25 warnings and 6 errors generated.

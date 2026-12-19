@@ -1,0 +1,23 @@
+Chose frames with names spelled out to check the edges. 
+Changed the sigma value from 0.6 to 0.4 to decrease the kernel size, helped with capturing finer detail on a smaller window size.
+Changed the stack size as per stack size as per instruction since the image pixel count is larger as compared to GolfCart.
+Naming convention for .pgm files necessited us to change the string buffer of infilename and change individual elements in the buffer. 
+Because the digits always sit at fixed positions (indices 14–16 with the video/ prefix), each frame’s name is produced by overwriting just those three characters of infilename in place, using '0' + digit, where the digits are i/100, i/10 % 10 and i % 10.
+
+Gemini AI Used for csh script to convert .png files naming:
+cd /users/ugrad/akawadga/eecs222/hw4/video
+foreach i (001 002 003 004 005)
+    mv frame${i}.png EngPlaza${i}.png
+end
+Renaming for the rest of the sets.
+foreach group (0 1 2 3 4)
+    foreach offset (0 1 2 3)
+        @ src_n = $group * 24 + $offset + 1
+        @ dst_n = $group * 4 + $offset + 1
+
+        set src = `printf "frame%03d.png" $src_n`
+        set dst = `printf "EngPlaza%03d.png" $dst_n`
+
+        if (-e "$src" && ! -e "$dst") mv "$src" "$dst"
+    end
+end

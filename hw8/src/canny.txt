@@ -1,0 +1,18 @@
+Model           Frame Delay     Throughput      Simulated time
+cannyA8_step1   0 ms                            0 ms
+cannyA8_step2   12220 ms                        41120 ms
+cannyA8_step3   12220 ms        0.549 FPS       41120 ms
+cannyA8_step4   13760 ms        0.549 FPS       41120 ms
+cannyA8_step5   11800 ms        0.971 FPS       23462.5 ms
+
+- step1: untimed model. 0 ms for frame delay and simulated time because no back annotation was placed in it.
+- step2: back-annotated wait() per stage (BlurX 1710, BlurY 1820, Derivative 480, Magnitude 1030,
+  NMS 830, Hysteresis 670 ms). First frame = sum of stages = 6540 ms; later frames queue
+  behind the slowest stage (BlurY), so delay settles at 12220 ms. Total = 6540 + 19 x 1820 = 41120 ms.
+- step3: Monitor now reports throughput: 1 / 1820 ms (BlurY bottleneck) = 0.549 FPS.
+- step4: in step3 some data skipped a stage (Kernel -> BlurY, Derivative -> NMS, Magnitude -> Hysteresis).
+  Those channels were removed; each stage now passes the data through to the next stage only
+  (Kernel via BlurX, gradients via Magnitude, Mag via NMS). BlurX (1710 ms) can now run ahead of
+  BlurY (1820 ms), so delay grows 110 ms per frame (12220 -> 13760 ms). Throughput and total time are unchanged.
+- step5: BlurX/BlurY split into 4 parallel slices (427.5 / 455 ms). Magnitude (1030 ms) becomes
+  the bottleneck: 1 / 1030 ms = 0.971 FPS, delay 11800 ms, total = 3892.5 + 19 x 1030 = 23462.5 ms.

@@ -1,0 +1,49 @@
+HW5 TEST BENCH - MODULES AND PORTS
+
+Data flow:
+  stimulus.ImgOut -> top.q1 -> platform.ImgIn -> din.ImgIn
+                                                 din.ImgOut   -> platform.q1 -> canny.ImgIn
+                                                 canny.ImgOut -> platform.q2 -> dout.ImgIn
+                                                 dout.ImgOut  -> platform.ImgOut -> top.q2 -> monitor.ImgIn
+
+Every port carries one IMAGE (Image_s, ROWS*COLS bytes) per transaction.
+Every channel is sc_fifo<IMAGE> of depth 1.
+
+Top (top) - container, no ports, no thread
+  q1        sc_fifo<IMAGE>(1)   Stimulus -> Platform
+  q2        sc_fifo<IMAGE>(1)   Platform -> Monitor
+  stimulus  Stimulus
+  platform  Platform
+  monitor   Monitor
+  Bindings: stimulus.ImgOut->q1, platform.ImgIn->q1, platform.ImgOut->q2, monitor.ImgIn->q2
+
+Platform (platform) - container, no thread
+  ImgIn   sc_fifo_in<IMAGE>    input frame
+  ImgOut  sc_fifo_out<IMAGE>   edge frame
+  q1      sc_fifo<IMAGE>(1)    DataIn -> DUT
+  q2      sc_fifo<IMAGE>(1)    DUT -> DataOut
+  din     DataIn
+  canny   DUT
+  dout    DataOut
+  Bindings: din.ImgIn->ImgIn (port-to-port), din.ImgOut->q1,
+            canny.ImgIn->q1, canny.ImgOut->q2,
+            dout.ImgIn->q2, dout.ImgOut->ImgOut (port-to-port)
+
+Leaf modules - each has SC_THREAD(main)
+  Stimulus (stimulus)  ImgOut: input frames
+  DataIn   (din)       ImgIn: input frame   ImgOut: same frame
+  DUT      (canny)     ImgIn: input frame   ImgOut: edge frame
+  DataOut  (dout)      ImgIn: edge frame    ImgOut: same frame
+  Monitor  (monitor)   ImgIn: edge frames
+
+CORRECTIONS NEEDED IN canny.cpp (not applied)
+- Move Top to the end of the file. It uses modules that are defined after it.
+- Top: initialise the FIFOs in the ctor list as q1("q1",1). q1(1) in the class body is invalid. Stim/Mon -> Stimulus/Monitor.
+- Use ImgIn/ImgOut everywhere. The port* names are undeclared.
+- Stimulus, DataIn, DataOut: delete the pasted Top/Platform bodies. Each one needs ports, a ctor and SC_THREAD(main).
+- Platform: declare ImgIn/ImgOut and bind din.ImgIn/dout.ImgOut to them, not to q1/q2.
+- DUT: add ports, SC_CTOR and SC_THREAD(main). Change for(;;;) to for(;;).
+- DataIn/DataOut main: loop { ImgIn.read(img); ImgOut.write(img); }.
+- Move the function definitions out of the main() bodies. C++ does not allow nested functions.
+- Each thread with an IMAGE local (~4 MB) needs set_stack_size.
+- Declare loop var i in Stimulus/Monitor. Delete the stray "i = image." line.

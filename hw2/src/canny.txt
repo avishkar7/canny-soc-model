@@ -1,0 +1,99 @@
+Issue #1: 
+canny.cpp:172:61: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+    if(write_pgm_image(outfilename, edge, rows, cols, "", 255) == 0){
+
+Change performed in code:
+int write_pgm_image(char *outfilename, unsigned char *image, unsigned int rows,
+    unsigned int cols, char *comment, int maxval);
+    
+Comment: Since string constant/string literal is a fixed sequence of characters enclosed in double quotes that cannot be changed during program execution.
+I changed the """"write_pgm_image(outfilename, edge, rows, cols, "", 255) == 0)"""" to """"write_pgm_image(outfilename, edge, rows, cols, NULL, 255) == 0)""""
+fixing NULL for the """"char *comment"""".
+
+
+Issue #2: 
+canny.cpp: In function ‘int read_pgm_image(char*, unsigned char**, int*, int*)’:
+canny.cpp:944:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+    if((*rows) != fread((*image), (*cols), (*rows), fp)){
+       ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+canny.cpp: In function ‘int write_pgm_image(char*, unsigned char*, int, int, char*, int)’:
+canny.cpp:990:12: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+    if(rows != fwrite(image, cols, rows, fp)){
+       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Change performed in code: (Function prototype and declaration refactored for aligning the range)
+int read_pgm_image(char *infilename, unsigned char **image, unsigned int *rows,
+    unsigned int *cols);
+int write_pgm_image(char *outfilename, unsigned char *image, unsigned int rows,
+   unsigned int cols, char *comment, int maxval)
+
+Comment: char uses 1 byte. unsigned int takes 4 bytes. Image's buffer is in unsigned char while rows and columns had signed +- int.
+
+
+Issue #3:
+canny.cpp: In function ‘void apply_hysteresis(short int*, unsigned char*, int, int, float, float, unsigned char*)’:
+canny.cpp:649:25: warning: ‘maximum_mag’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+    while((r<(maximum_mag-1)) && (numedges < highcount)){
+             ~~~~~~~~~~~~^~~
+   
+Fix:
+short int maximum_mag=0;
+short m00,gx=0,gy=0;
+float mag1,mag2,xperp=0.0,yperp=0.0;
+
+Comment:
+While other variables were assigned values, some remained uninitialized and needed to be set to 0.
+
+
+Issue #4 and #5:
+
+    Implementation of application model on hardware/SoC chip needs hardcoded constants. 
+    CLI parameters can only be passed to an embedded system test bench, not to actual SoC.
+
+    Fix:
+    unsigned int rows = 240;
+    unsigned int cols = 320;           /* The dimensions of the image. */         
+    char *infilename = NULL;  /* Name of the input image */
+    char image_golf[13] = "golfcart.pgm";
+    infilename = image_golf;
+    sigma = 0.6;
+    tlow = 0.3;
+    thigh = 0.8;
+
+    Using Hint 2: 
+    dirfilename accepted values from command arguments. 
+    Since SoC implementation will not have CLI arguments at runtime, we will hush/remove radian_direction and angle_radians functions.
+    Commented out the command line arguments that throw error to request user to enter parameters in the command. 
+    Also commented the code which passes the CLI arguments to variables to avoid overriding hardcoded values.
+
+    Remove dynamic memory allocation. It is not feasible to instantiate new memory chip at runtime.
+    Removed read_ppm_image() and write_ppm_image(), PPM is simple, uncompressed, 24-bit RGB color image format.
+    Noting malloc count that need to be addressed:
+    if(((*image) = (unsigned char*) malloc((*rows)*(*cols))) == NULL){
+    
+    Below mallocs were removed since image is not RGB, hence we are not concerned.
+    if(((*image_red) = (unsigned char *) malloc((*rows)*(*cols))) == NULL){
+    if(((*image_grn) = (unsigned char *) malloc((*rows)*(*cols))) == NULL){
+    if(((*image_blu) = (unsigned char *) malloc((*rows)*(*cols))) == NULL){    
+
+
+    Noting calloc counts below that need to be addressed:
+   if((nms = (unsigned char *) calloc(rows*cols,sizeof(unsigned char)))==NULL){
+   if((*edge=(unsigned char *)calloc(rows*cols,sizeof(unsigned char))) ==NULL){
+   if((dirim = (float *) calloc(rows*cols, sizeof(float))) == NULL){
+   if((*magnitude = (short *) calloc(rows*cols, sizeof(short))) == NULL){
+   if(((*delta_x) = (short *) calloc(rows*cols, sizeof(short))) == NULL){
+   if(((*delta_y) = (short *) calloc(rows*cols, sizeof(short))) == NULL){
+   if((tempim = (float *) calloc(rows*cols, sizeof(float))) == NULL){
+   if(((*smoothedim) = (short int *) calloc(rows*cols,
+         sizeof(short int))) == NULL){
+   if((*kernel = (float *) calloc((*windowsize), sizeof(float))) == NULL){
+
+    I realized that declaring the image buffer variables globally as fixed-size arrays would be beneficial since we know the sizes at compile time and they exist for the whole program .
+    Global access is safe here because each array is written by exactly one function and only read afterward, in the fixed order inside canny().
+
+    Previously, each buffer was a pointer that received a heap address from malloc/calloc. 
+    Now the arrays are declared globally, so they reside in the static data region rather than on the heap or stack. Their addresses are passed as function arguments, and each function fills its output array directly.
+
+
+AI declaration: Gemini in Google Search was used for reading cpp documentation for fread, fwrite, malloc and calloc function definitions.

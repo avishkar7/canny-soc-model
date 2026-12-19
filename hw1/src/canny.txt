@@ -1,0 +1,40 @@
+
+
+Setup Process:
+1. Used VScode and VSCode's SSH extension, Remote SSH. 
+1a. Added ssh config for connecting to crystalcove EECS server.
+2. Installed XQaurtz for Mac for display.
+2a. Added the following configurations to the server's host block:
+    ForwardX11 yes
+    ForwardAgent yes
+    ForwardX11Trusted yes
+3. Checked the virtual display slot the server is using by CLI command: echo $DISPLAY
+4. Entered the resulting value in the environment variables of the local machine.
+5. Copied the source file from the instructor's account: 
+    mkdir eecs222
+    mkdir eecs222/hw1
+    cd eecs222/hw1
+    cp ~eecs222/public/canny.src .
+    cp ~eecs222/public/golfcart.pgm .
+6. Copy the text from .src file, remove the seperators by commenting those out written for pgm_io.c, hysteresis.c, canny_edge.c.
+ Save the file as .c.
+
+
+ Understanding the application:
+ 1. Examine main functions
+ 2. Create corresponding function-call tree
+main is the entry point for the C program.
+
+main() 
+|-> read_pgm_image() (read function allocates memory for the image) [used for data input]
+|-> canny(). [actual computation occurs here]
+    |----> gaussian_smoothing()  
+            |----> make_gaussian_kernel()
+    |----> derrivative_x_y()
+    |----> radian_direction()
+            |----> angle_radians()
+    |----> magnitude_x_y()
+    |----> non_max_supp()
+    |----> apply_hysteresis()
+            |----> follow_edges()
+|-> write_pgm_image () [used for data output]

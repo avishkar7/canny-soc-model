@@ -1,0 +1,40 @@
+Opt Flags	                               BX	    BY	     DER	 MAG	  NMS	  AH	 Total
+-O0	                                     0.1342	  0.1909	0.0643	0.0514	0.1291	0.1112	0.6836
+-O2	                                     0.0502	  0.0622	0.0207	0.0215	0.0798	0.0557	0.2926
+-O2 -faggressive-loop-optimizations	     0.0479	  0.0584	0.0198	0.0210	0.0809	0.0568	0.2874
+-O3	                                     0.0270	  0.0374	0.0181	0.0215	0.0793	0.0435	0.2291
+
+Speedup BX    = 0.1342s / 0.0270s = 4.97x
+Speedup BY    = 0.1909s / 0.0374s = 5.10x
+Speedup DER   = 0.0643s / 0.0181s = 3.55x
+Speedup MAG   = 0.0514s / 0.0215s = 2.39x
+Speedup NMS   = 0.1291s / 0.0793s = 1.63x
+Speedup AH    = 0.1112s / 0.0435s = 2.56x
+Speedup total = 0.6836s / 0.2291s = 2.98x
+
+Model           Frame Delay     Throughput      Simulated time
+cannyA9_step1   1819 ms          7.246 FPS          3097 ms
+cannyA9_step2    987 ms         12.734 FPS          1681 ms
+cannyA9_step3    704 ms         18.192 FPS          1210 ms
+
+Step 3 note: In non_max_supp, the 4 float variables (mag1, mag2, xperp, yperp) were changed to
+int, and xperp/yperp are now computed in fixed point (gx<<16)/m00 and (gy<<16)/m00.
+NMS delay reduced by 30%: 0.70 * (128 / 1.63) = 54.97 ms (was 78.53 ms).
+
+Stage delays after Step 2 (ms): BX 9.10/slice, BY 11.91/slice, DER 15.49, MAG 20.50,
+NMS 78.53, AH 53.91. NMS is the pipeline bottleneck, which limits throughput to 12.734 FPS.
+
+ImageDiff vs. reference: 14 of 20 frames differ, avg 10.55 mismatching pixels/frame
+(0.00026%), max 65 pixels (0.002%, frames 19, 20). I find this acceptable for edge detection.
+
+Decision: the fixed-point NMS change is worth it for our real-time video goal. Since NMS is
+the bottleneck stage, cutting it from 78.53 ms to 54.97 ms raises throughput from 12.734 FPS
+to 18.192 FPS (+43%) and reduces the frame delay from 987 ms to 704 ms. In return, at most
+65 of 4.1M pixels (0.002%) per frame change. NMS (54.97 ms) and Apply_Hysteresis (53.91 ms)
+are now nearly balanced, so a further throughput gain would require speeding up both stages,
+for example by slicing them in parallel like BlurX/BlurY.
+
+
+AI Use:
+Used Claude to automate the optimization flag runs; ran -O0, -O2, -O2 -faggressive-loop-optimizations, -03. 
+Verified the results by running the A7 model with -O0 flag seperately.

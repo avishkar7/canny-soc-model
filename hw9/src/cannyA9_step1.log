@@ -1,0 +1,67 @@
+
+        SystemC 2.3.3-Accellera --- May 16 2023 21:54:37
+        Copyright (c) 1996-2018 by all Contributors,
+        ALL RIGHTS RESERVED
+      0 s: Stimulus sent frame  1.
+      0 s: Stimulus sent frame  2.
+      0 s: Stimulus sent frame  3.
+      0 s: Stimulus sent frame  4.
+    45 ms: Stimulus sent frame  5.
+    90 ms: Stimulus sent frame  6.
+   150 ms: Stimulus sent frame  7.
+   210 ms: Stimulus sent frame  8.
+   270 ms: Stimulus sent frame  9.
+   330 ms: Stimulus sent frame 10.
+   390 ms: Stimulus sent frame 11.
+   450 ms: Stimulus sent frame 12.
+   475 ms: Monitor received frame  1 with   475 ms delay.
+   475 ms: 0.475 seconds after previous frame, 2.105 FPS.
+   510 ms: Stimulus sent frame 13.
+   570 ms: Stimulus sent frame 14.
+   613 ms: Monitor received frame  2 with   613 ms delay.
+   613 ms: 0.138 seconds after previous frame, 7.246 FPS.
+   638 ms: Stimulus sent frame 15.
+   751 ms: Monitor received frame  3 with   751 ms delay.
+   751 ms: 0.138 seconds after previous frame, 7.246 FPS.
+   766 ms: Stimulus sent frame 16.
+   889 ms: Monitor received frame  4 with   889 ms delay.
+   889 ms: 0.138 seconds after previous frame, 7.246 FPS.
+   894 ms: Stimulus sent frame 17.
+  1022 ms: Stimulus sent frame 18.
+  1027 ms: Monitor received frame  5 with   982 ms delay.
+  1027 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  1150 ms: Stimulus sent frame 19.
+  1165 ms: Monitor received frame  6 with  1075 ms delay.
+  1165 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  1278 ms: Stimulus sent frame 20.
+  1303 ms: Monitor received frame  7 with  1153 ms delay.
+  1303 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  1441 ms: Monitor received frame  8 with  1231 ms delay.
+  1441 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  1579 ms: Monitor received frame  9 with  1309 ms delay.
+  1579 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  1717 ms: Monitor received frame 10 with  1387 ms delay.
+  1717 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  1855 ms: Monitor received frame 11 with  1465 ms delay.
+  1855 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  1993 ms: Monitor received frame 12 with  1543 ms delay.
+  1993 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  2131 ms: Monitor received frame 13 with  1621 ms delay.
+  2131 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  2269 ms: Monitor received frame 14 with  1699 ms delay.
+  2269 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  2407 ms: Monitor received frame 15 with  1769 ms delay.
+  2407 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  2545 ms: Monitor received frame 16 with  1779 ms delay.
+  2545 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  2683 ms: Monitor received frame 17 with  1789 ms delay.
+  2683 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  2821 ms: Monitor received frame 18 with  1799 ms delay.
+  2821 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  2959 ms: Monitor received frame 19 with  1809 ms delay.
+  2959 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  3097 ms: Monitor received frame 20 with  1819 ms delay.
+  3097 ms: 0.138 seconds after previous frame, 7.246 FPS.
+  3097 ms: Monitor exits simulation.
+
+Info: /OSCI/SystemC: Simulation stopped by user.

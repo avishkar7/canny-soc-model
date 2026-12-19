@@ -1,0 +1,45 @@
+Track:
+1. Timing inserted in the program.
+2. Identity to each image remaining.
+Platform run on: CrystalCove Server
+
+Gaussian_Smooth                     0.15650450 sec
+|------ Gaussian_Kernel   0.00001015 sec
+|------ BlurX             0.06843730 sec
+\------ BlurY             0.08504950 sec                [-0.0029162]
+Derivative_X_Y                      0.02667610 sec
+Magnitude_X_Y                       0.02990265 sec
+Non_Max_Supp                        0.11389930 sec
+Apply_Hysteresis                    0.07981805 sec
+------------------------------------------------------------------
+TOTAL                               0.40680060 sec
+
+
+Self Note Below:
+Function                  Sum of Run Times (seconds)
+---------------------------------------------------
+read_pgm_image                  0.031170
+make_gaussian_kernel            0.000203
+blurX                           1.368746
+blurY                           1.700990
+gaussian_smooth                 3.130090
+derivative_x_y                  0.533522
+magnitude_x_y                   0.598053
+non_max_supp                    2.277986
+apply_hysteresis                1.596361
+write_pgm_image                 0.061494
+---------------------------------------------------
+
+Function                  Average Time (seconds)
+------------------------------------------------
+read_pgm_image                  0.00155850
+make_gaussian_kernel            0.00001015
+blurX                           0.06843730
+blurY                           0.08504950
+gaussian_smooth                 0.15650450
+derivative_x_y                  0.02667610
+magnitude_x_y                   0.02990265
+non_max_supp                    0.11389930
+apply_hysteresis                0.07981805
+write_pgm_image                 0.00307470
+------------------------------------------------

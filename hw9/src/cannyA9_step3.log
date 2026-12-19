@@ -1,0 +1,67 @@
+
+        SystemC 2.3.3-Accellera --- May 16 2023 21:54:37
+        Copyright (c) 1996-2018 by all Contributors,
+        ALL RIGHTS RESERVED
+      0 s: Stimulus sent frame  1.
+      0 s: Stimulus sent frame  2.
+      0 s: Stimulus sent frame  3.
+      0 s: Stimulus sent frame  4.
+9104627767 ps: Stimulus sent frame  5.
+18209255534 ps: Stimulus sent frame  6.
+30121020240 ps: Stimulus sent frame  7.
+42032784946 ps: Stimulus sent frame  8.
+53944549652 ps: Stimulus sent frame  9.
+65856314358 ps: Stimulus sent frame 10.
+77768079064 ps: Stimulus sent frame 11.
+92092851224 ps: Stimulus sent frame 12.
+121085395189 ps: Stimulus sent frame 13.
+165887017422 ps: Monitor received frame  1 with165887017422 ps delay.
+165887017422 ps: 0.166 seconds after previous frame, 6.028 FPS.
+176054720342 ps: Stimulus sent frame 14.
+220856342575 ps: Monitor received frame  2 with220856342575 ps delay.
+220856342575 ps: 0.055 seconds after previous frame, 18.192 FPS.
+231024045495 ps: Stimulus sent frame 15.
+275825667728 ps: Monitor received frame  3 with275825667728 ps delay.
+275825667728 ps: 0.055 seconds after previous frame, 18.192 FPS.
+285993370648 ps: Stimulus sent frame 16.
+330794992881 ps: Monitor received frame  4 with330794992881 ps delay.
+330794992881 ps: 0.055 seconds after previous frame, 18.192 FPS.
+340962695801 ps: Stimulus sent frame 17.
+385764318034 ps: Monitor received frame  5 with376659690267 ps delay.
+385764318034 ps: 0.055 seconds after previous frame, 18.192 FPS.
+395932020954 ps: Stimulus sent frame 18.
+440733643187 ps: Monitor received frame  6 with422524387653 ps delay.
+440733643187 ps: 0.055 seconds after previous frame, 18.192 FPS.
+450901346107 ps: Stimulus sent frame 19.
+495702968340 ps: Monitor received frame  7 with465581948100 ps delay.
+495702968340 ps: 0.055 seconds after previous frame, 18.192 FPS.
+505870671260 ps: Stimulus sent frame 20.
+550672293493 ps: Monitor received frame  8 with508639508547 ps delay.
+550672293493 ps: 0.055 seconds after previous frame, 18.192 FPS.
+605641618646 ps: Monitor received frame  9 with551697068994 ps delay.
+605641618646 ps: 0.055 seconds after previous frame, 18.192 FPS.
+660610943799 ps: Monitor received frame 10 with594754629441 ps delay.
+660610943799 ps: 0.055 seconds after previous frame, 18.192 FPS.
+715580268952 ps: Monitor received frame 11 with637812189888 ps delay.
+715580268952 ps: 0.055 seconds after previous frame, 18.192 FPS.
+770549594105 ps: Monitor received frame 12 with678456742881 ps delay.
+770549594105 ps: 0.055 seconds after previous frame, 18.192 FPS.
+825518919258 ps: Monitor received frame 13 with704433524069 ps delay.
+825518919258 ps: 0.055 seconds after previous frame, 18.192 FPS.
+880488244411 ps: Monitor received frame 14 with704433524069 ps delay.
+880488244411 ps: 0.055 seconds after previous frame, 18.192 FPS.
+935457569564 ps: Monitor received frame 15 with704433524069 ps delay.
+935457569564 ps: 0.055 seconds after previous frame, 18.192 FPS.
+990426894717 ps: Monitor received frame 16 with704433524069 ps delay.
+990426894717 ps: 0.055 seconds after previous frame, 18.192 FPS.
+1045396219870 ps: Monitor received frame 17 with704433524069 ps delay.
+1045396219870 ps: 0.055 seconds after previous frame, 18.192 FPS.
+1100365545023 ps: Monitor received frame 18 with704433524069 ps delay.
+1100365545023 ps: 0.055 seconds after previous frame, 18.192 FPS.
+1155334870176 ps: Monitor received frame 19 with704433524069 ps delay.
+1155334870176 ps: 0.055 seconds after previous frame, 18.192 FPS.
+1210304195329 ps: Monitor received frame 20 with704433524069 ps delay.
+1210304195329 ps: 0.055 seconds after previous frame, 18.192 FPS.
+1210304195329 ps: Monitor exits simulation.
+
+Info: /OSCI/SystemC: Simulation stopped by user.

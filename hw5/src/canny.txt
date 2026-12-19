@@ -1,0 +1,23 @@
+1. Arranged the modules from bottom up since in hierarchical module, the parent module needs all the child modules initialized. So the code is arranged as follows: 
+	a. DataIn [Grandchild Module, exists in Platform Module]
+	b. DUT [Grandchild Module, exists in Platform Module]
+	c. DataOut [Grandchild Module, exists in Platform Module]
+	d. Stimulus [Child Module]
+	e. Platform [Child Module]
+	f. Monitor [Child Module]
+	g. Top [Parent Module] 
+
+2. Top Module consists of the data members: Stimulus, Platform and Monitor, & the queues: q1 q2. The queues will binded to stimulus, platform and monitor. 
+	2a. Top Module does not need to realise the behaviour of Platform (child module).
+3. Read pgm file was set in Stimulus, and it only has a port out, ImgOut. Needs to pick image and send it to Platform.
+4. Canny logic was set in DUT, inside Platform module, it picks a image (since queue size is 1) in the queue buffer q1 from the DataIn module.
+5. Monitor module has ImgIn sc_fifo_in buffer, reads the image shared over the q2, one at a time, and uses the image in write_pgm function logic of the canny edge detector file.  
+
+
+The root thread stack size was increased in the modules that had a running SC_THREAD in them. The parent modules, i.e. Top and Platform, do not have them so the stack size was not set in them.
+
+AI Use:
+   incorrectly declared the queues in TOP module, used claude to understand why. 
+   sc_fifo is a C++ class template from the SystemC library. 
+   Inside, it’s a fixed-size circular buffer plus two events that let threads sleep and wake.
+   Previously wrote it as ```sc_fifo<IMAGE> q1(1), q2(1);``` //queue 1 (stimulus to platform) and queue 2 (platform to monitor) for image transfer

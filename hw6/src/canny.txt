@@ -1,0 +1,113 @@
+DUT when canny was the child module in Platform and there were no further leaf modules.
+Producer / Consumer for each variable (canny breakdown into leaf modules)
+image (= img.img)
+type: unsigned char [SIZE] -> IMAGE (existing)
+producer: main() (ImgIn.read() from DataIn)
+consumer: BlurX
+
+kernel[WINSIZE]
+type: float [WINSIZE] -> new struct needed (e.g. KERNEL, float[WINSIZE]); center/windowsize (int) also sent
+producer: Gaussian_Kernel (make_gaussian_kernel)
+consumer: BlurX, BlurY (two channels, one per consumer)
+
+tempim[SIZE]
+type: float [SIZE] -> new struct needed (e.g. FIMAGE, float[SIZE])
+producer: BlurX
+consumer: BlurY
+
+smoothedim[SIZE]
+type: short int [SIZE] -> SIMAGE
+producer: BlurY
+consumer: derivative_x_y()
+
+delta_x[SIZE]
+type: short int [SIZE] -> SIMAGE
+producer: derivative_x_y()
+consumer: magnitude_x_y(), non_max_supp() (as gradx)
+
+delta_y[SIZE]
+type: short int [SIZE] -> SIMAGE
+producer: derivative_x_y()
+consumer: magnitude_x_y(), non_max_supp() (as grady)
+
+magnitude[SIZE]
+type: short int [SIZE] -> SIMAGE
+producer: magnitude_x_y()
+consumer: non_max_supp() (as mag), apply_hysteresis() (as mag), follow_edges() (as edgemagptr)
+
+nms[SIZE]
+type: unsigned char [SIZE] -> IMAGE (existing)
+producer: non_max_supp() (as result)
+consumer: apply_hysteresis()
+
+edge (= edge.img)
+type: unsigned char [SIZE] -> IMAGE (existing)
+producer: apply_hysteresis(), follow_edges() (both write)
+consumer: follow_edges() (reads), main() (ImgOut.write() to DataOut)
+
+hist[32768]
+type: int [32768] -> internal to Apply_Hysteresis, no channel
+producer: apply_hysteresis()
+consumer: apply_hysteresis() (internal only)
+
+x[8], y[8]
+type: int [8] -> internal to Apply_Hysteresis (follow_edges), no channel
+producer: follow_edges()
+consumer: follow_edges() (internal only)
+
+
+
+Short int, Float for Image size, Float for Kernel structs were introduced so that the members' values can be transferred via the queue buffers. 
+Changed MakeFile to include OPT	= -O0 -g -pg
+-O2 disables compiler optimizations [Used Gemini AI to understand this.]
+
+DUT WORKLOAD:
+Gaussian_Smooth 62.2%
+|------ Gaussian_Kernel 0%
+|------ BlurX 29.7%
+\------ BlurY 32.5%
+Derivative_X_Y 7.65%
+Magnitude_X_Y 2.24%
+Non_Max_Supp 14.6%
+Apply_Hysteresis 13.31%
+                100%
+
+How it was calculated:
+18.24+16.69+8.21+5.56+1.92+4.30+1.26 = 56.18% of total running time of the program
+BlurY + BlurX + Non_Max_Supp + Apply_Hysteresis + Derivative_X_Y + Magnitude_X_Y 
+gprof definition:
+%         the percentage of the total running time of the
+time       program used by this function.
+
+ %   cumulative   self              self     total
+ time   seconds   seconds    calls  ms/call  ms/call  name
+ 18.24      5.51     5.51       20   275.53   275.53  BlurY::blur_y(float*, int, float*, short*)
+ 17.12     10.68     5.17      420    12.31    12.31  Image_si::operator=(Image_si const&)
+ 16.69     15.72     5.04       20   252.03   252.03  BlurX::blur_x(unsigned char*, float, float*, float*)
+ 12.22     19.41     3.69      300    12.30    12.30  Image_s::operator=(Image_s const&)
+  8.21     21.89     2.48       20   124.01   124.01  Non_Max_Supp::non_max_supp(short*, short*, short*, int, int, unsigned char*)
+  6.26     23.78     1.89      158    11.96    11.96  Image_si::Image_si()
+  5.56     25.46     1.68       20    84.01   113.01  Apply_Hysteresis::apply_hysteresis(short*, unsigned char*, int, int, float, float, unsigned char*)
+  4.30     26.76     1.30       20    65.01    65.01  Derivative_X_Y::derivative_x_y(short*, int, int, short*, short*)
+  4.24     28.04     1.28      113    11.33    11.33  Image_s::Image_s()
+  2.58     28.82     0.78       60    13.00    13.00  Image_f::operator=(Image_f const&)
+  1.92     29.40     0.58   106781     0.01     0.01  Apply_Hysteresis::follow_edges(unsigned char*, short*, short, int)
+  1.26     29.78     0.38       20    19.00    23.25  Magnitude_X_Y::magnitude_x_y(short*, short*, int, int, short*)
+  1.06     30.10     0.32       23    13.91    13.91  Image_f::Image_f()
+  0.00     30.21     0.00        1     0.00    47.22  Non_Max_Supp::Non_Max_Supp(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  Non_Max_Supp::~Non_Max_Supp()
+  0.00     30.21     0.00        1     0.00    35.89  Magnitude_X_Y::Magnitude_X_Y(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  Magnitude_X_Y::~Magnitude_X_Y()
+  0.00     30.21     0.00        1     0.00    35.89  Derivative_X_Y::Derivative_X_Y(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  Derivative_X_Y::~Derivative_X_Y()
+  0.00     30.21     0.00        1     0.00     0.00  Gaussian_Kernel::Gaussian_Kernel(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  Gaussian_Kernel::~Gaussian_Kernel()
+  0.00     30.21     0.00        1     0.00    65.04  Gaussian_Smooth::Gaussian_Smooth(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  Gaussian_Smooth::~Gaussian_Smooth()
+  0.00     30.21     0.00        1     0.00    34.62  Apply_Hysteresis::Apply_Hysteresis(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  Apply_Hysteresis::~Apply_Hysteresis()
+  0.00     30.21     0.00        1     0.00    25.24  BlurX::BlurX(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  BlurX::~BlurX()
+  0.00     30.21     0.00        1     0.00    25.88  BlurY::BlurY(sc_core::sc_module_name)
+  0.00     30.21     0.00        1     0.00     0.00  BlurY::~BlurY()
+  0.00     30.21     0.00       22     0.00     0.00  Gaussian_Kernel::make_gaussian_kernel(float, float*, int*)
