@@ -22,6 +22,7 @@ Published with the instructor's permission.
 | [HW7](hw7/) | Performance measurement on a reference platform |
 | [HW8](hw8/) | Pipelining and parallelization |
 | [HW9](hw9/) | Throughput optimization (compiler flags, fixed-point NMS) |
+| [Final](final/) | Parallel non-maximum suppression in the pipeline |
 
 Each folder has a README with the topic, what I did, and the files involved.
 The `canny.txt` file in each one records the steps, measurements and results.

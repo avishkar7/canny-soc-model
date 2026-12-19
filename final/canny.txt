@@ -1,0 +1,14 @@
+Previously, Non_Max_Supp was the bottleneck. FPS: 14.141ms
+
+Model           Frame Delay     Throughput      Simulated time
+cannyA9_step2    893 ms         14.141 FPS          152 ms.      [Bottleneck: NMS]
+final            855 ms         19.6 FPS            114 ms.      [Bottleneck: Apply_Hysteresis]
+
+
+After introducing Non_Max_Supp2 instance to parallelize operations, Apply_Hysteresis becomes the bottleneck at 50.9ms.
+1/50.9ms = 19.6FPS.
+
+We are still short of 1.53x speedup factor in terms of reaching the 30FPS goal. 
+
+Compiler optimization flag -03 provided 18.8FPS with a simpler SystemC simulation kernel, the motivation to optimize the pipeline remains high 
+and parallelizing the modules which cause bottlenecks is the only key.
